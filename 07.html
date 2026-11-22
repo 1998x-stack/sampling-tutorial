@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第7章 整群抽样</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第7章 整群抽样</h2>
+        <header class="article-header">
+            <h1>第7章 整群抽样</h1>
+            <p class="dek">抽群而不是抽个体：没有个体名录时的可行选择，代价是设计效应通常大于 1。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。今天我们进入一个非常实用但也经常被误解的抽样方法——<strong>整群抽样</strong>（Cluster Sampling）。</p>
 
@@ -88,7 +110,13 @@
 
         <p>ρ的估计公式为：</p>
 
-        <p><strong>ρ = σ²<sub>群间</sub> / (σ²<sub>群间</sub> + σ²<sub>群内</sub>)</strong></p>
+        <div class="math-equation" role="group" aria-label="群内相关系数">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="群内相关系数公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="群内相关系数等于群间方差除以群间方差加群内方差">
+                    <mrow><mi>ρ</mi><mo>=</mo><mfrac><msubsup><mi>σ</mi><mtext>群间</mtext><mn>2</mn></msubsup><mrow><msubsup><mi>σ</mi><mtext>群间</mtext><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mtext>群内</mtext><mn>2</mn></msubsup></mrow></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <p>其中σ²<sub>群间</sub>是群均值之间的方差，σ²<sub>群内</sub>是群内个体之间的方差。ρ越大，说明群间差异相对于群内差异越大——也就是同一个群里的个体"长得越像"。</p>
 
@@ -161,13 +189,47 @@
             <li><strong>整群抽样 = 只抽一部分群，但被抽中的群全查</strong>。它的目的是"降低操作成本"，牺牲一部分统计效率来换取可行性。</li>
         </ul>
 
+        <figure>
+            <svg viewBox="0 0 800 340" role="img" aria-labelledby="f7a-t f7a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f7a-t">分层抽样与整群抽样的抽样方式对比</title>
+                <desc id="f7a-d">左图分层抽样：四个层每一个都抽取一小部分（每层内的深色条），每层都被代表。右图整群抽样：四个群只抽中两个，被抽中的群整体调查（整列填满），未被抽中的群不调查。</desc>
+                <rect x="0" y="0" width="800" height="340" fill="#fffdf9"/>
+                <text x="200" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#147f80">分层抽样：每层都抽一部分</text>
+                <rect x="60" y="70" width="300" height="40" fill="#e8f5f0" stroke="#147f80" stroke-width="2"/>
+                <rect x="60" y="120" width="300" height="40" fill="#e8f5f0" stroke="#147f80" stroke-width="2"/>
+                <rect x="60" y="170" width="300" height="40" fill="#e8f5f0" stroke="#147f80" stroke-width="2"/>
+                <rect x="60" y="220" width="300" height="40" fill="#e8f5f0" stroke="#147f80" stroke-width="2"/>
+                <rect x="60" y="70" width="110" height="40" fill="#147f80"/>
+                <rect x="60" y="120" width="110" height="40" fill="#147f80"/>
+                <rect x="60" y="170" width="110" height="40" fill="#147f80"/>
+                <rect x="60" y="220" width="110" height="40" fill="#147f80"/>
+                <text x="200" y="292" text-anchor="middle" font-size="13" fill="#53676d">每一层都被代表 → 精度更高</text>
+                <text x="600" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#d06d4d">整群抽样：只抽部分群，群内全查</text>
+                <rect x="470" y="70" width="60" height="190" fill="#d06d4d" stroke="#a1461f" stroke-width="2"/>
+                <rect x="540" y="70" width="60" height="190" fill="#fdf3ee" stroke="#d06d4d" stroke-width="2"/>
+                <rect x="610" y="70" width="60" height="190" fill="#d06d4d" stroke="#a1461f" stroke-width="2"/>
+                <rect x="680" y="70" width="60" height="190" fill="#fdf3ee" stroke="#d06d4d" stroke-width="2"/>
+                <text x="500" y="286" text-anchor="middle" font-size="12" fill="#203035">抽中</text>
+                <text x="570" y="286" text-anchor="middle" font-size="12" fill="#53676d">未抽</text>
+                <text x="640" y="286" text-anchor="middle" font-size="12" fill="#203035">抽中</text>
+                <text x="600" y="316" text-anchor="middle" font-size="13" fill="#53676d">成本低，但精度取决于群内相似度</text>
+            </svg>
+            <figcaption><b>图 7-1</b>　两神设计哲学的分野。分层抽样让每一层都进入样本以降低方差；整群抽样只选部分群并全查以降低成本，代价则是当群内相似（ρ&gt;0）时方差变大。</figcaption>
+        </figure>
+
         <p>如果你混淆了这两种方法，可能会做出非常糟糕的设计。想象一下：按学校分层，然后在每所学校内抽一个班级——这不是分层抽样！这是分层与整群的混合（实际上是一种两阶段抽样）。如果你误以为这是分层抽样并按分层抽样的公式来计算方差，你会严重低估真实的抽样误差。</p>
 
         <h2>设计效应 Deff</h2>
 
         <p>我们在第5章第一次提到了设计效应（Design Effect, Deff）。整群抽样是理解Deff的最经典场景。对于规模为m的等规模群（每群包含m个个体），整群抽样的Deff为：</p>
 
-        <p><strong>Deff<sub>整群</sub> = 1 + (m - 1) × ρ</strong></p>
+        <div class="math-equation" role="group" aria-label="整群抽样的设计效应">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="整群设计效应公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="整群抽样的设计效应等于 1 加上群大小减 1 乘以群内相关系数">
+                    <mrow><msub><mi>Deff</mi><mtext>整群</mtext></msub><mo>=</mo><mn>1</mn><mo>+</mo><mo>(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>×</mo><mi>ρ</mi></mrow>
+                </math>
+            </div>
+        </div>
 
         <p>这个公式揭示了整群抽样的效率损失来自两个因素：</p>
 
@@ -184,6 +246,28 @@
         </ul>
 
         <p>这就是为什么在实际调查中，我们通常选择较小的群（如每个群调查10-20人），而不是在一个群里调查几百人。边际收益递减——最开始调查的几个人带来了大量新信息，但后续的人提供的新信息越来越少。</p>
+
+        <figure>
+            <svg viewBox="0 0 800 320" role="img" aria-labelledby="f7b-t f7b-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f7b-t">设计效应随群大小与群内相关系数的增长</title>
+                <desc id="f7b-d">横轴为群大小 m，纵轴为设计效应 Deff。三条直线对应群内相关系数 0.02、0.05、0.10；群越大、ρ 越高，Deff 越大，达到相同精度所需的实际样本量越多。</desc>
+                <rect x="0" y="0" width="800" height="320" fill="#fffdf9"/>
+                <line x1="90" y1="280" x2="750" y2="280" stroke="#53676d" stroke-width="2"/>
+                <line x1="90" y1="280" x2="90" y2="40" stroke="#53676d" stroke-width="2"/>
+                <text x="750" y="302" text-anchor="end" font-size="13" fill="#53676d">群大小 m</text>
+                <text x="70" y="46" text-anchor="end" font-size="13" fill="#53676d">Deff</text>
+                <text x="80" y="298" text-anchor="end" font-size="12" fill="#53676d">1</text>
+                <text x="80" y="52" text-anchor="end" font-size="12" fill="#53676d">11</text>
+                <line x1="90" y1="280" x2="730" y2="232" stroke="#147f80" stroke-width="3"/>
+                <line x1="90" y1="280" x2="730" y2="161" stroke="#d06d4d" stroke-width="3"/>
+                <line x1="90" y1="280" x2="730" y2="42" stroke="#7461ba" stroke-width="3"/>
+                <text x="738" y="236" font-size="13" fill="#147f80">ρ=0.02</text>
+                <text x="738" y="150" font-size="13" fill="#a1461f">ρ=0.05</text>
+                <text x="738" y="38" font-size="13" fill="#5b21b6">ρ=0.10</text>
+                <text x="380" y="24" text-anchor="middle" font-size="13" fill="#53676d">Deff = 1 + (m−1)ρ：群越大、群内越相似，效率损失越严重</text>
+            </svg>
+            <figcaption><b>图 7-2</b>　设计效应随群大小 m 与群内相关系数 ρ 的线性增长（按 Deff = 1+(m−1)ρ）。同一个群里调查的人越多，边际信息越小，Deff 越大。</figcaption>
+        </figure>
 
         <pre><code>def cluster_deff(m, rho):
     """
@@ -216,6 +300,14 @@ print(f"精度相当于SRS下的 {n_eff:.0f} 人")</code></pre>
 
         <div class="warning">
             <strong>整群抽样最常见的错误</strong>：很多初学者把整群抽样获得的数据当作SRS数据来分析——完全忽视群内相关性。当你这样做时，计算出的标准误会偏小、置信区间的覆盖率会低于名义水平（比如本应是95%的置信区间，实际覆盖率只有85%甚至更低）。这是非常危险的人为错误——你报告的结果看起来比实际要精确得多。务必记住：在分析整群抽样数据时，必须使用能够处理相依数据的方法（如稳健标准误、多层次模型、或专门针对复杂抽样设计的软件函数）。
+        </div>
+
+        <div class="widget" id="deff-demo">
+            <p><strong>交互实验：设计效应计算器</strong>——拖动群大小 m 与群内相关系数 ρ，看看整群抽样需要多少实际样本才能等同一个简单随机抽样的样本。</p>
+            <label>群大小 m = <input type="range" id="m" min="1" max="100" value="20"> <output id="mval">20</output></label>
+            <label>群内相关 ρ = <input type="range" id="rho" min="0" max="0.5" step="0.01" value="0.1"> <output id="rhoval">0.10</output></label>
+            <button type="button" id="deff-run">计算设计效应</button>
+            <output id="deff-out" class="out readout">点击按钮计算。</output>
         </div>
 
         <h2>真实案例：中学教育质量调查</h2>
@@ -267,8 +359,34 @@ print(f"精度相当于SRS下的 {n_eff:.0f} 人")</code></pre>
             <a href="index.html">📖 返回目录</a>
             <a href="08.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Cochran, W. G. (1977). <em>Sampling Techniques</em> (3rd ed.). Wiley. （整群抽样的群内相关系数与设计效应）</li>
+                <li>Kish, L. (1965). <em>Survey Sampling</em>. Wiley. （设计效应 Deff 与有效样本量的提出）</li>
+            </ul>
+            <p class="dek">注：本章中学调查案例中的学校数、学生数与 ρ 值为教学示意，用于演示 Deff 量级，不代表某市真实教育调查的官方数据。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var m = document.getElementById('m'), rho = document.getElementById('rho');
+        var mv = document.getElementById('mval'), rv = document.getElementById('rhoval'), out = document.getElementById('deff-out');
+        function render() {
+            var M = Number(m.value), R = Number(rho.value);
+            mv.textContent = M; rv.textContent = R.toFixed(2);
+            var deff = 1 + (M - 1) * R;
+            out.textContent = 'Deff = ' + deff.toFixed(2) + ' ⇒ 1000 人的实际样本，统计精度仅相当于简单随机抽样的 '
+                + Math.round(1000 / deff) + ' 人。';
+        }
+        m.addEventListener('input', render);
+        rho.addEventListener('input', render);
+        document.getElementById('deff-run').addEventListener('click', render);
+    })();
+</script>
 </body>
 </html>
