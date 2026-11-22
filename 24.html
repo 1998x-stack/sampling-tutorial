@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第24章 Python实现</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第24章 Python实现</h2>
+        <header class="article-header">
+            <h1>第24章 Python实现</h1>
+            <p class="dek">random、pandas 与 Bootstrap：把抽样、权重与方差估计串成一条可复现的流水线。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。上一章我们看了 R 语言如何实现抽样分析，这一章我们来聊 Python。如果你问我到底学 R 还是学 Python？我的回答是：<strong>都学</strong>。R 在调查数据分析上有无可比拟的生态优势，但 Python 在通用数据处理和机器学习方面更强。在实际工作中，你很可能需要在两个工具之间来回切换。</p>
 
@@ -93,6 +115,31 @@
 
         <p>其中 <strong>pandas</strong> 是绝对核心。在 Python 中做抽样分析，90% 的工作量在 pandas 的数据操作上——分组、抽样、合并、计算权重，几乎全靠它。</p>
 
+        <figure>
+            <svg viewBox="0 0 800 200" role="img" aria-labelledby="f24a-t f24a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f24a-t">Python 抽样分析的四步流水线</title>
+                <desc id="f24a-d">从 DataFrame 样本出发，先按层/群抽样，再计算设计权重，最后用倒概率加权得到总体估计。</desc>
+                <rect x="0" y="0" width="800" height="200" fill="#fffdf9"/>
+                <rect x="20" y="70" width="160" height="64" rx="14" fill="#e8f5f0" stroke="#147f80" stroke-width="2"/>
+                <text x="100" y="98" text-anchor="middle" font-size="13" fill="#203035">DataFrame 样本</text>
+                <text x="100" y="118" text-anchor="middle" font-size="12" fill="#53676d">抽样框数据</text>
+                <path d="M182,102 L228,102" stroke="#53676d" stroke-width="2"/><path d="M228,102 l-10,-5 v10 z" fill="#53676d"/>
+                <rect x="230" y="70" width="150" height="64" rx="14" fill="#f3f0ff" stroke="#7461ba" stroke-width="2"/>
+                <text x="305" y="98" text-anchor="middle" font-size="13" fill="#203035">分组抽样</text>
+                <text x="305" y="118" text-anchor="middle" font-size="12" fill="#53676d">groupby + sample</text>
+                <path d="M382,102 L428,102" stroke="#53676d" stroke-width="2"/><path d="M428,102 l-10,-5 v10 z" fill="#53676d"/>
+                <rect x="430" y="70" width="150" height="64" rx="14" fill="#fdf3ee" stroke="#d06d4d" stroke-width="2"/>
+                <text x="505" y="98" text-anchor="middle" font-size="13" fill="#203035">计算权重</text>
+                <text x="505" y="118" text-anchor="middle" font-size="12" fill="#53676d">w = 1 / 入选概率</text>
+                <path d="M582,102 L628,102" stroke="#53676d" stroke-width="2"/><path d="M628,102 l-10,-5 v10 z" fill="#53676d"/>
+                <rect x="630" y="70" width="150" height="64" rx="14" fill="#fff9d6" stroke="#e0a800" stroke-width="2"/>
+                <text x="705" y="98" text-anchor="middle" font-size="13" fill="#203035">加权估计</text>
+                <text x="705" y="118" text-anchor="middle" font-size="12" fill="#7a5a00">Σwy / Σw</text>
+                <text x="400" y="170" text-anchor="middle" font-size="13" fill="#53676d">先抽样、再算权、最后加权估计：任何设计都遵循这条流水线</text>
+            </svg>
+            <figcaption><b>图 24-1</b>　Python 抽样分析的四步流水线。工具与 R 不同，但设计加权的逻辑完全一致：权重就是入选概率的倒数。</figcaption>
+        </figure>
+
         <div class="tip">
             <strong>小贴士</strong>：PyPI 上有一个 <code>sampling</code> 库（注意不是 <code>scipy.sampling</code>，是独立的 <code>pip install sampling</code>），它实现了许多 R 的 <code>sampling</code> 包中的方法，包括分层抽样、系统抽样、PPS 抽样等。不过社区活跃度不如 R 版本高，建议谨慎用于生产环境。
         </div>
@@ -136,6 +183,14 @@ simple_mean = srs_sample3['income'].mean()
 print(f"简单均值: {simple_mean:.2f}")</code></pre>
 
         <p>SRS 是最简单的情况——由于每个个体被抽中的概率相等，权重均匀，所以加权均值和简单均值是相等的。但这只是特例，一旦涉及分层或不等概率，就必须正确使用权重。</p>
+
+        <div class="math-equation" role="group" aria-label="设计权重与加权估计">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="设计权重与加权均值公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="设计权重等于入选概率的倒数，加权均值等于权重乘观测值之和除以权重之和">
+                    <mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>π</mi><mi>i</mi></msub></mfrac><mo>,</mo><mspace width="1.2em"/><msub><mover><mi>y</mi><mo>‾</mo></mover><mi>w</mi></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <h2>分层抽样</h2>
 
@@ -261,6 +316,12 @@ print(f"标准误: {np.sqrt(boot_var):.2f}")</code></pre>
 
         <p>Bootstrap 的好处是普适性强。但注意：对于复杂抽样设计，简单的 Bootstrap（从样本中做 i.i.d. 重抽样）会低估方差。更严谨的做法是使用<strong>分层 Bootstrap</strong>（按层分别重抽样）或<strong>整群 Bootstrap</strong>（以 PSU 为单位重抽样）。</p>
 
+        <div class="widget" id="w-demo">
+            <p><strong>交互实验：为什么不能直接取平均？</strong>——两个地区真实平均收入 A=3000、B=8000，真实总体中 A 占 80%、B 占 20%；但抽样时 B 被过度抽样（各抽 50 人）。看看“简单平均”与“加权平均”差多少。</p>
+            <button type="button" id="w-run">重新计算</button>
+            <output id="w-out" class="out readout">点击按钮计算。</output>
+        </div>
+
         <h2>完整示例：PPS 抽样与加权分析</h2>
 
         <p>我们来做一个更完整的例子——PPS（概率与规模成比例）抽样，这是多阶段调查中最常用的方法：</p>
@@ -334,8 +395,41 @@ print(f"PPS 加权均值: {weighted_avg:.2f}")</code></pre>
             <a href="index.html">📖 返回目录</a>
             <a href="25.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Efron, B. (1979). Bootstrap Methods: Another Look at the Jackknife. <em>Annals of Statistics</em>, 7(1), 1–26. （Bootstrap 方差估计）</li>
+                <li>pandas 开发团队. <em>pandas 用户指南：Group by / Sampling</em>. <a href="https://pandas.pydata.org/docs/user_guide/groupby.html">pandas.pydata.org</a>（分组抽样与权重计算）</li>
+            </ul>
+            <p class="dek">注：本章数据科学竞赛案例与交互实验中的收入、占比、样本量均为教学示意，用于说明权重对估计的影响，不代表任何真实竞赛或调查数据。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var out = document.getElementById('w-out');
+        function gauss() {
+            var u = 0, v = 0;
+            while (!u) u = Math.random();
+            while (!v) v = Math.random();
+            return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+        }
+        function mean(a) { return a.reduce(function (s, x) { return s + x; }, 0) / a.length; }
+        document.getElementById('w-run').addEventListener('click', function () {
+            var A = [], B = [], i;
+            for (i = 0; i < 50; i++) A.push(3000 + 800 * gauss());
+            for (i = 0; i < 50; i++) B.push(8000 + 1500 * gauss());
+            var mA = mean(A), mB = mean(B);
+            var simple = (mA + mB) / 2;
+            var wA = 0.8 / 50, wB = 0.2 / 50;
+            var wr = (wA * 50 * mA + wB * 50 * mB) / (wA * 50 + wB * 50);
+            out.textContent = '简单平均 ≈ ' + simple.toFixed(0) + '；加权平均 ≈ ' + wr.toFixed(0)
+                + '（真实总体均值 = 4000）。过度抽样让简单平均严重偏离。';
+        });
+    })();
+</script>
 </body>
 </html>

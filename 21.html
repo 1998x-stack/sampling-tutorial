@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第21章 双重抽样与捕获-再捕获</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第21章 双重抽样与捕获-再捕获</h2>
+        <header class="article-header">
+            <h1>第21章 双重抽样与捕获-再捕获</h1>
+            <p class="dek">两轮数据换一个答案：两相抽样降低成本，捕获-再捕获估计难以枚举的总体规模。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。有时在抽样中你会遇到一个很实际的困境：你想收集的详细信息（如生物样本、深度访谈）成本极高，但基本信息（如人口学变量、联系信息）却很容易获取。你该怎么办？一个聪明的策略是先抽一个大样本收集廉价信息，再从中抽一个子样本收集昂贵信息。这就是<strong>双重抽样</strong>（Two-phase Sampling / Double Sampling）的核心思想。</p>
 
@@ -61,6 +83,26 @@
             <li><strong>第一相</strong>（Phase I）：从总体中抽取一个<strong>大样本</strong>，只收集容易获取的信息。这些信息可能包括人口学变量、分层变量、联系方式等。这个样本一般规模很大，但成本很低。</li>
             <li><strong>第二相</strong>（Phase II）：从第一相样本中抽取一个<strong>子样本</strong>，收集详细的、昂贵的信息。子样本通常规模小得多，但每份数据的价值极高。</li>
         </ul>
+
+        <figure>
+            <svg viewBox="0 0 800 260" role="img" aria-labelledby="f21a-t f21a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f21a-t">两相抽样的嵌套结构</title>
+                <desc id="f21a-d">外层大矩形是总体；中间矩形是第一相大样本，只收集廉价信息；最内层小矩形是从第一相中抽出的第二相子样本，收集昂贵信息。</desc>
+                <rect x="0" y="0" width="800" height="260" fill="#fffdf9"/>
+                <rect x="40" y="50" width="360" height="170" rx="12" fill="#f3f0ff" stroke="#7461ba" stroke-width="2"/>
+                <rect x="100" y="75" width="235" height="120" rx="10" fill="#e8f5f0" stroke="#147f80" stroke-width="2"/>
+                <rect x="160" y="100" width="120" height="70" rx="8" fill="#fdf3ee" stroke="#d06d4d" stroke-width="2"/>
+                <text x="220" y="44" text-anchor="middle" font-size="13" fill="#5b21b6">总体</text>
+                <text x="217" y="92" text-anchor="middle" font-size="12" fill="#147f80">第一相：大样本（廉价）</text>
+                <text x="220" y="140" text-anchor="middle" font-size="11" fill="#a1461f">第二相：子样本</text>
+                <text x="230" y="156" text-anchor="middle" font-size="11" fill="#a1461f">（昂贵）</text>
+                <text x="430" y="80" font-size="13" fill="#203035">第一相提供分层/辅助信息，成本很低</text>
+                <text x="430" y="112" font-size="13" fill="#203035">第二相只对子样本做详细测量</text>
+                <text x="430" y="144" font-size="13" fill="#203035">最终权重 = 两相入选概率倒数之积</text>
+                <text x="430" y="176" font-size="13" fill="#916c22">适合“总体分层信息不可得”的场景</text>
+            </svg>
+            <figcaption><b>图 21-1</b>　两相抽样的嵌套结构。第一相用极低成本获得大样本的辅助信息，第二相在此基础上抽取子样本做昂贵测量，从而在信息不全时也能实现高效分层。</figcaption>
+        </figure>
 
         <p>为什么两相抽样比一次性的"中等规模、中等信息量"抽样更有效？因为第一相的大样本可以用极低成本提供精确的分层信息，让第二相的子样本可以设计得更高效（比如在层内最优分配）。</p>
 
@@ -83,6 +125,14 @@
         <h3>两相抽样的估计</h3>
 
         <p>两相抽样下的总体均值估计需要考虑两层的抽样权重：</p>
+
+        <div class="math-equation" role="group" aria-label="两相抽样权重">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="两相抽样权重公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="两相抽样的最终权重等于第一相入选概率倒数乘以第二相入选概率倒数">
+                    <mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><msub><mi>w</mi><mrow><mn>1</mn><mi>i</mi></mrow></msub><mo>·</mo><msub><mi>w</mi><mrow><mn>2</mn><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>π</mi><mrow><mn>1</mn><mi>i</mi></mrow></msub></mfrac><mo>·</mo><mfrac><mn>1</mn><msub><mi>π</mi><mrow><mn>2</mn><mi>i</mi></mrow></msub></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code>两相抽样下的Horvitz-Thompson估计
 
@@ -138,6 +188,14 @@
 
         <p>这是捕获-再捕获中最经典的估计方法，适用于<strong>两次捕获</strong>的场景：</p>
 
+        <div class="math-equation" role="group" aria-label="Lincoln-Petersen 估计">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="Lincoln-Petersen 估计公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="Lincoln-Petersen 总体规模估计等于第一次标记数 M 乘第二次捕获数 n 除以重捕的标记数 m，方差近似等于 M n (M 减 m)(n 减 m) 除以 m 的三次方">
+                    <mrow><mover><mi>N</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><mi>M</mi><mi>n</mi></mrow><mi>m</mi></mfrac><mo>,</mo><mspace width="1.2em"/><mover><mi>V</mi><mo>^</mo></mover><mo>(</mo><mover><mi>N</mi><mo>^</mo></mover><mo>)</mo><mo>≈</mo><mfrac><mrow><mi>M</mi><mi>n</mi><mo>(</mo><mi>M</mi><mo>−</mo><mi>m</mi><mo>)</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>)</mo></mrow><msup><mi>m</mi><mn>3</mn></msup></mfrac></mrow>
+                </math>
+            </div>
+        </div>
+
         <pre><code>Lincoln-Petersen估计
 
         第一次捕获：捕获并标记 M 个个体，然后放回
@@ -166,6 +224,26 @@
         <div class="tip">
             <strong>Lincoln-Petersen的"生日问题"类比</strong>：估计总体大小有点像"生日配对"问题。第一次捕获你可以理解为给个体发"身份证"；第二次捕获你看有多少个体既有"身份证"又被再次抓住。如果第二次抓获的个体中有很高比例带有标记（比如50%），说明总体不大（因为你标记的个体在总体中占比高）；反之，如果第二次抓获中只有极少数带有标记（比如1%），说明总体非常大。这个比例决定了你能估计的总体规模。
         </div>
+
+        <figure>
+            <svg viewBox="0 0 800 270" role="img" aria-labelledby="f21b-t f21b-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f21b-t">捕获-再捕获的重叠示意</title>
+                <desc id="f21b-d">左侧圆代表第一次捕获并标记的 M 个个体，右侧圆代表第二次捕获的 n 个个体，两者的重叠部分 m 是带标记的重捕个体。用 M 乘 n 除以 m 估计总体规模 N。</desc>
+                <rect x="0" y="0" width="800" height="270" fill="#fffdf9"/>
+                <circle cx="300" cy="135" r="92" fill="#147f80" fill-opacity="0.22" stroke="#147f80" stroke-width="2"/>
+                <circle cx="420" cy="135" r="92" fill="#d06d4d" fill-opacity="0.22" stroke="#d06d4d" stroke-width="2"/>
+                <text x="235" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#0f6b6c">M=100</text>
+                <text x="485" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#a1461f">n=80</text>
+                <text x="360" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5a00">m=16</text>
+                <text x="300" y="66" text-anchor="middle" font-size="12" fill="#53676d">第一次捕获并标记</text>
+                <text x="420" y="246" text-anchor="middle" font-size="12" fill="#53676d">第二次捕获</text>
+                <text x="640" y="110" text-anchor="middle" font-size="15" fill="#203035">Ň = M × n / m</text>
+                <text x="640" y="145" text-anchor="middle" font-size="15" fill="#4c1d95">= 100 × 80 / 16</text>
+                <text x="640" y="180" text-anchor="middle" font-size="17" font-weight="700" fill="#4c1d95">= 500</text>
+                <text x="640" y="216" text-anchor="middle" font-size="12" fill="#53676d">重叠比例越高，总体越小</text>
+            </svg>
+            <figcaption><b>图 21-2</b>　捕获-再捕获的重叠逻辑（数值为教学示意）。标记个体在总体中占 M/N，因此第二次捕获中标记个体的比例 m/n 应该与它相同，从而 N̂ = M·n/m。</figcaption>
+        </figure>
 
         <h3>捕-再捕获的关键假设</h3>
 
@@ -220,6 +298,13 @@
         # 标准误: 462
         # 95%置信区间: [5494, 7306]</code></pre>
 
+        <div class="widget" id="cr-demo">
+            <p><strong>交互实验：捕获-再捕获</strong>——假设湖中有未知数量的鱼（教学设定 N=500）。第一次标记 100 条后放回；每次重新捕获 80 条，看看估计值如何围绕真值波动。</p>
+            <button type="button" id="cr-run">重新捕获 80 条</button>
+            <button type="button" class="secondary" id="cr-many">模拟 200 次看平均</button>
+            <output id="cr-out" class="out readout">点击按钮开始。</output>
+        </div>
+
         <h2>一个生动故事：从鱼群到街头毒贩</h2>
 
         <p>20世纪50年代，生物学家在一座大型湖泊中使用捕获-再捕获方法估计鱼群数量。他们第一次捕获了500条鱼，做好标记后放回；一周后再次捕获了400条鱼，其中80条带标记。于是估计湖中大约有500×400/80 = 2500条鱼。这个结果与后来用排水法实测的结果比较接近，验证了方法的有效性。</p>
@@ -241,8 +326,44 @@
             <a href="index.html">📖 返回目录</a>
             <a href="22.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Neyman, J. (1938). Contribution to the Theory of Sampling Human Populations. <em>Journal of the American Statistical Association</em>, 33(201), 101–116. （两相抽样的起源）</li>
+                <li>Lincoln, F. C. (1930). Calculating Waterfowl Abundance on the Basis of Banding Returns. <em>USDA Circular</em>, 118. （Lincoln-Petersen 估计）</li>
+                <li>Seber, G. A. F. (1982). <em>The Estimation of Animal Abundance and Related Parameters</em> (2nd ed.). Macmillan. （捕获-再捕获的方差与假设检验）</li>
+            </ul>
+            <p class="dek">注：本章吸毒人数、鱼群案例与交互实验中的 M、n、m、N 均为教学示意，用于演示 Lincoln-Petersen 估计的机制，不代表任何真实调查数据。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var N = 500, M = 100, n = 80, out = document.getElementById('cr-out');
+        function draw() {
+            var pool = [], i, j, marked = 0;
+            for (i = 1; i <= N; i++) pool.push(i);
+            for (i = 0; i < n; i++) {
+                j = Math.floor(Math.random() * pool.length);
+                if (pool[j] <= M) marked++;
+                pool.splice(j, 1);
+            }
+            return marked;
+        }
+        function est(m) { return M * n / m; }
+        document.getElementById('cr-run').addEventListener('click', function () {
+            var m = draw();
+            out.textContent = '80 条中有 ' + m + ' 条带标记 ⇒ Ň = 100×80/' + m + ' ≈ ' + est(m).toFixed(0) + '（真实 N=500）。';
+        });
+        document.getElementById('cr-many').addEventListener('click', function () {
+            var tot = 0, cnt = 0, r, m;
+            for (r = 0; r < 200; r++) { m = draw(); if (m > 0) { tot += est(m); cnt++; } }
+            out.textContent = '200 次模拟的平均估计 Ň ≈ ' + (tot / cnt).toFixed(0) + '（真实 N=500）。';
+        });
+    })();
+</script>
 </body>
 </html>
