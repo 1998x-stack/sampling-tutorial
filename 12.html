@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第12章 样本量确定</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第12章 样本量确定</h2>
+        <header class="article-header">
+            <h1>第12章 样本量确定</h1>
+            <p class="dek">SRS 理论样本量 → 乘以设计效应 → 除以应答率：一套可量化的样本量“三部曲”。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。从事抽样调查工作的人，被问得最多的一个问题就是：<strong>"我要抽多少样本才够？"</strong></p>
 
@@ -57,6 +79,14 @@
         <p>一切从简单随机抽样开始。样本量计算公式是你必须背下来的基本功。</p>
 
         <h3>估计均值时的样本量</h3>
+
+        <div class="math-equation" role="group" aria-label="估计均值的样本量公式">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="估计均值样本量公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="估计均值时的初始样本量 n0 等于 z 平方乘 sigma 平方除以 d 平方，有限总体时再除以 1 加 n0 除以 N">
+                    <mrow><msub><mi>n</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup><msup><mi>σ</mi><mn>2</mn></msup></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac><mo>,</mo><mspace width="1em"/><mi>n</mi><mo>=</mo><mfrac><msub><mi>n</mi><mn>0</mn></msub><mrow><mn>1</mn><mo>+</mo><msub><mi>n</mi><mn>0</mn></msub><mo>/</mo><mi>N</mi></mrow></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code>SRS下估计总体均值的样本量
 
@@ -76,6 +106,14 @@ d 是你能接受的最大误差（半宽度）。</code></pre>
         <p>例如：你想估计某城市居民平均月收入，希望误差不超过±500元，已知历史数据估算标准差σ≈8000元。则n₀ = (1.96² × 8000²) / 500² ≈ 983。如果该城市人口100万，则n ≈ 983 / (1 + 983/1000000) ≈ 982——有限总体修正几乎没影响。</p>
 
         <h3>估计比例时的样本量</h3>
+
+        <div class="math-equation" role="group" aria-label="估计比例的样本量公式">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="估计比例样本量公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="估计比例时的样本量 n0 等于 z 平方乘 p 乘 q 除以 d 平方，取 p 等于 0.5 时最保守">
+                    <mrow><msub><mi>n</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup><mi>p</mi><mi>q</mi></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac><mo>,</mo><mspace width="1em"/><mi>p</mi><mo>=</mo><mn>0.5</mn><mo>⇒</mo><msub><mi>n</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>0.9604</mn><msup><mi>d</mi><mn>2</mn></msup></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code>SRS下估计总体比例的样本量
 
@@ -186,6 +224,31 @@ m = 每群平均样本量
 
         <p>关于设计效应，我们下一章会有更深入的分析。这里你只需要记住：<strong>复杂抽样的样本量总是大于SRS</strong>（因为Deff > 1，除非你用了非常高效的分层方案）。</p>
 
+        <figure>
+            <svg viewBox="0 0 800 240" role="img" aria-labelledby="f12a-t f12a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f12a-t">样本量确定的三部曲</title>
+                <desc id="f12a-d">左侧方框是从 SRS 公式得到的理论样本量 n0；箭头标注乘以设计效应 Deff，得到复杂设计的实际样本量；再乘以应答率与合格率的倒数，得到最终需要发放的样本量。</desc>
+                <rect x="0" y="0" width="800" height="240" fill="#fffdf9"/>
+                <rect x="20" y="70" width="210" height="90" rx="14" fill="#e8f5f0" stroke="#147f80" stroke-width="2"/>
+                <text x="125" y="108" text-anchor="middle" font-size="14" fill="#203035">SRS 理论样本量</text>
+                <text x="125" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#147f80">n₀</text>
+                <path d="M232,115 L296,115" stroke="#53676d" stroke-width="2"/>
+                <path d="M296,115 l-10,-5 v10 z" fill="#53676d"/>
+                <text x="264" y="102" text-anchor="middle" font-size="12" fill="#a1461f">×Deff</text>
+                <rect x="298" y="70" width="210" height="90" rx="14" fill="#fdf3ee" stroke="#d06d4d" stroke-width="2"/>
+                <text x="403" y="108" text-anchor="middle" font-size="14" fill="#203035">复杂设计的实际量</text>
+                <text x="403" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#a1461f">n_actual</text>
+                <path d="M510,115 L574,115" stroke="#53676d" stroke-width="2"/>
+                <path d="M574,115 l-10,-5 v10 z" fill="#53676d"/>
+                <text x="542" y="98" text-anchor="middle" font-size="12" fill="#5b21b6">÷(r×e)</text>
+                <rect x="576" y="70" width="204" height="90" rx="14" fill="#f3f0ff" stroke="#7461ba" stroke-width="2"/>
+                <text x="678" y="108" text-anchor="middle" font-size="14" fill="#203035">最终发放样本量</text>
+                <text x="678" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#5b21b6">initial_n</text>
+                <text x="400" y="200" text-anchor="middle" font-size="13" fill="#53676d">每一步都会大幅放大样本量：Deff 常为 2–5，应答率常低于 50%</text>
+            </svg>
+            <figcaption><b>图 12-1</b>　样本量确定的三部曲：先算 SRS 理论值，再乘设计效应，最后除以应答率与合格率。忽略任何一步都会导致最终精度远低于预期。</figcaption>
+        </figure>
+
         <p>还要考虑无回答和不可及的情况：</p>
 
         <pre><code>实际发放样本量
@@ -225,6 +288,13 @@ r_eligibility = 预计合格率（eligible rate）
             <strong>一个让人心疼的案例</strong>：我曾经帮某高校的一个课题组审阅他们的调查设计方案。他们要做一项全国大学生就业意向调查，样本量定了800人——因为他们看到"全国民调1000人够了"的说法，觉得自己比民调还要简单就定了800。方案中没有任何分层、整群或多阶段设计。我问他："你怎么保证这800人能代表全国所有高校、所有专业、所有年级的学生？" 他愣住了。我建议他采用分层（按学校层次）×多阶段（学校→院系→班级）设计，但预算只有5万元。最终的妥协方案是：在10个城市、30所高校各抽2-3个班，总样本量约2400人，Deff约2.8，有效样本量≈860。虽然不完美，但至少在设计上给出了可以量化的误差范围。
         </div>
 
+        <div class="widget" id="n-demo">
+            <p><strong>交互实验：边际误差决定样本量</strong>——在 p=0.5 的最保守情形下，拖动允许的边际误差 d，看所需样本量 n₀ = 0.9604 / d² 如何爆炸式增长。</p>
+            <label>边际误差 d = <input type="range" id="d" min="0.005" max="0.1" step="0.005" value="0.03"> <output id="dval">0.030</output></label>
+            <button type="button" id="n-run">计算所需样本量</button>
+            <output id="n-out" class="out readout">点击按钮计算。</output>
+        </div>
+
         <h2>软件辅助</h2>
 
         <p>手动计算样本量虽然能帮你建立直觉，但实际工作中建议使用专门的软件或在线工具：</p>
@@ -249,8 +319,32 @@ r_eligibility = 预计合格率（eligible rate）
             <a href="index.html">📖 返回目录</a>
             <a href="13.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Cochran, W. G. (1977). <em>Sampling Techniques</em> (3rd ed.). Wiley. （各抽样方法的样本量公式与有限总体修正）</li>
+                <li>Lohr, S. L. (2019). <em>Sampling: Design and Analysis</em> (3rd ed.). Chapman &amp; Hall/CRC. （设计效应调整与应答率修正）</li>
+            </ul>
+            <p class="dek">注：本章全国农村金融调查的 Deff、应答率与执行结果均为教学示意（用于展示“三部曲”如何放大样本量），不代表任何机构的官方统计。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var d = document.getElementById('d'), dv = document.getElementById('dval'), out = document.getElementById('n-out');
+        function render() {
+            var D = Number(d.value);
+            dv.textContent = D.toFixed(3);
+            var n = 0.9604 / (D * D);
+            out.textContent = 'd = ±' + (D * 100).toFixed(1) + '% ⇒ 所需 SRS 样本量 n₀ ≈ '
+                + Math.ceil(n) + '（p=0.5 保守估计）。';
+        }
+        d.addEventListener('input', render);
+        document.getElementById('n-run').addEventListener('click', render);
+    })();
+</script>
 </body>
 </html>

@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第13章 设计效应</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第13章 设计效应</h2>
+        <header class="article-header">
+            <h1>第13章 设计效应</h1>
+            <p class="dek">Deff 连接样本量规划与实际精度：为什么复杂设计的有效样本量总是小于名义样本量。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。上一章我们反复提到了一个概念——<strong>设计效应（Design Effect, Deff）</strong>。当时我说，样本量的计算要乘以Deff，复杂抽样的Deff通常大于1。但Deff的本质是什么？有哪些因素在影响它？它在实际工作中如何帮我们做决策？这一章我们就来彻底搞清楚这些问题。</p>
 
@@ -55,6 +77,14 @@
         <h2>Deff的定义</h2>
 
         <p>设计效应的正式定义出自抽样调查的泰斗——Leslie Kish（1975年）：</p>
+
+        <div class="math-equation" role="group" aria-label="设计效应与有效样本量">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="设计效应定义公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="设计效应等于复杂设计的方差除以相同样本量下简单随机抽样的方差，有效样本量等于实际样本量除以设计效应">
+                    <mrow><mi>Deff</mi><mo>=</mo><mfrac><msub><mi>V</mi><mtext>复杂</mtext></msub><msub><mi>V</mi><mtext>SRS</mtext></msub></mfrac><mo>,</mo><mspace width="1.4em"/><msub><mi>n</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mi>n</mi><mi>Deff</mi></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code>设计效应的定义
 
@@ -100,6 +130,14 @@ n_eff = n_actual / Deff
         <h2>Kish公式</h2>
 
         <p>Leslie Kish提出了一个经典公式，将设计效应分解为两个主要来源：由聚类造成的效率损失，和由权重不等造成的效率损失。</p>
+
+        <div class="math-equation" role="group" aria-label="Kish 设计效应分解">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="Kish 设计效应公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="Kish 设计效应分解公式：Deff 等于 1 加 (m 减 1) 乘 rho 加权重变异系数的平方">
+                    <mrow><mi>Deff</mi><mo>=</mo><mn>1</mn><mo>+</mo><mo>(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo>)</mo><mi>ρ</mi><mo>+</mo><msup><mi>CV</mi><mn>2</mn></msup><mo>(</mo><mi>w</mi><mo>)</mo></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code>Kish公式（约化形式）
 
@@ -185,6 +223,37 @@ Deff = 1 + (m - 1) × ρ + CV²(w)
             </tbody>
         </table>
 
+        <figure>
+            <svg viewBox="0 0 800 350" role="img" aria-labelledby="f13a-t f13a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f13a-t">常见抽样设计的 Deff 典型范围</title>
+                <desc id="f13a-d">横轴为设计效应，虚线标出 1（SRS 基准）。分层抽样位于 1 的左侧（更高效），系统抽样跨过 1，整群与多阶段抽样位于 1 的右侧（效率更低），多阶段抽样可高达 8。</desc>
+                <rect x="0" y="0" width="800" height="350" fill="#fffdf9"/>
+                <line x1="80" y1="300" x2="740" y2="300" stroke="#53676d" stroke-width="2"/>
+                <line x1="122.7" y1="40" x2="122.7" y2="300" stroke="#203035" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <text x="122.7" y="32" text-anchor="middle" font-size="13" fill="#203035">SRS Deff=1</text>
+                <text x="80" y="322" text-anchor="middle" font-size="12" fill="#53676d">0.5</text>
+                <text x="464" y="322" text-anchor="middle" font-size="12" fill="#53676d">5.0</text>
+                <text x="720" y="322" text-anchor="middle" font-size="12" fill="#53676d">8.0</text>
+                <text x="70" y="64" text-anchor="end" font-size="13" fill="#203035">SRS</text>
+                <circle cx="122.7" cy="60" r="7" fill="#147f80"/>
+                <text x="70" y="94" text-anchor="end" font-size="13" fill="#203035">分层（比例）</text>
+                <line x1="105.6" y1="90" x2="118.4" y2="90" stroke="#147f80" stroke-width="7" stroke-linecap="round"/>
+                <text x="70" y="124" text-anchor="end" font-size="13" fill="#203035">分层（最优）</text>
+                <line x1="80" y1="120" x2="114" y2="120" stroke="#147f80" stroke-width="7" stroke-linecap="round"/>
+                <text x="70" y="154" text-anchor="end" font-size="13" fill="#203035">系统抽样</text>
+                <line x1="114" y1="150" x2="131.2" y2="150" stroke="#7461ba" stroke-width="7" stroke-linecap="round"/>
+                <text x="70" y="184" text-anchor="end" font-size="13" fill="#203035">整群（小群）</text>
+                <line x1="139.7" y1="180" x2="208" y2="180" stroke="#d06d4d" stroke-width="7" stroke-linecap="round"/>
+                <text x="70" y="214" text-anchor="end" font-size="13" fill="#203035">整群（大群）</text>
+                <line x1="208" y1="210" x2="464" y2="210" stroke="#d06d4d" stroke-width="7" stroke-linecap="round"/>
+                <text x="70" y="244" text-anchor="end" font-size="13" fill="#203035">多阶段</text>
+                <line x1="208" y1="240" x2="720" y2="240" stroke="#a1461f" stroke-width="7" stroke-linecap="round"/>
+                <text x="70" y="274" text-anchor="end" font-size="13" fill="#203035">PPS + 自加权</text>
+                <line x1="165.3" y1="270" x2="378.7" y2="270" stroke="#916c22" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+            <figcaption><b>图 13-1</b>　常见抽样设计的 Deff 典型范围（数值取自上方汇总表）。分层抽样落在 SRS 左侧，整群与多阶段抽样落在右侧；设计越复杂、集群越严重，Deff 往往越大。</figcaption>
+        </figure>
+
         <h2>Deff在实践中的应用</h2>
 
         <p>设计效应不是一个纯学术概念——它在抽样调查的每一个环节都有实际用途。</p>
@@ -250,6 +319,15 @@ Deff = 1 + (m - 1) × ρ + CV²(w)
             <strong>不要被Deff吓到就不做复杂抽样了</strong>：看到Deff=30.9，你是不是想说"那我干脆用SRS算了"？但别忘了，SRS在大型全国调查中根本不可行——你无法获得全国13亿人的完整名单，也无法在全国范围内等概率地抽取个体进行调查。复杂抽样虽然效率低，但它是<strong>唯一可行的选择</strong>。关键在于：事先认识到这种低效率，在样本量规划时充分放大。
         </div>
 
+        <div class="widget" id="kish-demo">
+            <p><strong>交互实验：Kish 公式拆解 Deff</strong>——调整群大小 m、群内相关 ρ 与权重变异系数 CV(w)，看聚类效应与权重效应各自贡献了多少。</p>
+            <label>m = <input type="range" id="km" min="1" max="100" value="30"> <output id="kmval">30</output></label>
+            <label>ρ = <input type="range" id="krho" min="0" max="0.5" step="0.01" value="0.05"> <output id="krhoval">0.05</output></label>
+            <label>CV(w) = <input type="range" id="kcv" min="0" max="1" step="0.05" value="0.3"> <output id="kcvval">0.30</output></label>
+            <button type="button" id="kish-run">计算 Deff</button>
+            <output id="kish-out" class="out readout">点击按钮计算。</output>
+        </div>
+
         <h2>Deff的局限性</h2>
 
         <p>设计效应是一个非常有用的概念，但它也有局限性：</p>
@@ -271,8 +349,34 @@ Deff = 1 + (m - 1) × ρ + CV²(w)
             <a href="index.html">📖 返回目录</a>
             <a href="14.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Kish, L. (1965). <em>Survey Sampling</em>. Wiley. （设计效应 deft/Deff 与有效样本量的系统提出）</li>
+                <li>Lohr, S. L. (2019). <em>Sampling: Design and Analysis</em> (3rd ed.). Chapman &amp; Hall/CRC. （聚类效应与权重效应对 Deff 的贡献）</li>
+            </ul>
+            <p class="dek">注：本章各抽样设计的 Deff 典型范围与交互实验中的参数均为教学参考值；2002 年营养调查各层 Deff 的具体数值请以该调查的原始发表文献为准。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var m = document.getElementById('km'), rho = document.getElementById('krho'), cv = document.getElementById('kcv');
+        var mv = document.getElementById('kmval'), rv = document.getElementById('krhoval'), cvv = document.getElementById('kcvval');
+        var out = document.getElementById('kish-out');
+        function render() {
+            var M = Number(m.value), R = Number(rho.value), C = Number(cv.value);
+            mv.textContent = M; rv.textContent = R.toFixed(2); cvv.textContent = C.toFixed(2);
+            var cl = (M - 1) * R, we = C * C, deff = 1 + cl + we;
+            out.textContent = '聚类效应 = ' + cl.toFixed(2) + '，权重效应 = ' + we.toFixed(2)
+                + ' ⇒ Deff = ' + deff.toFixed(2) + '，有效样本量仅剩名义量的 ' + (100 / deff).toFixed(0) + '%。';
+        }
+        [m, rho, cv].forEach(function (el) { el.addEventListener('input', render); });
+        document.getElementById('kish-run').addEventListener('click', render);
+    })();
+</script>
 </body>
 </html>
