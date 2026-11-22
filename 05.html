@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第5章 分层抽样（下）</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第5章 分层抽样（下）——最优分配与实际应用</h2>
+        <header class="article-header">
+            <h1>第5章 分层抽样（下）——最优分配与实际应用</h1>
+            <p class="dek">当各层方差不同时，把样本多分给方差大的层——最优分配、奈曼分配与费用约束。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。上一章我们学习了分层抽样的基本原理和比例分配——每层的样本量与该层在总体中的规模成正比。比例分配虽然简单，但它有一个隐含假设：<strong>各层的方差相同</strong>。但在现实中，不同层的变异性往往相差很大。</p>
 
@@ -61,7 +83,13 @@
 
         <p>利用拉格朗日乘数法（Lagrange Multiplier），我们可以推导出最优分配的一般公式：</p>
 
-        <p><strong>nₕ = n × (Nₕ × σₕ) / Σ (N<sub>k</sub> × σ<sub>k</sub>)</strong></p>
+        <div class="math-equation" role="group" aria-label="奈曼分配">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="奈曼分配公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="奈曼分配：第 h 层样本量等于总样本量 n 乘以 N_h 乘 sigma_h 除以所有层 N_k 乘 sigma_k 之和">
+                    <mrow><msub><mi>n</mi><mi>h</mi></msub><mo>=</mo><mi>n</mi><mo>·</mo><mfrac><mrow><msub><mi>N</mi><mi>h</mi></msub><msub><mi>σ</mi><mi>h</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>N</mi><mi>k</mi></msub><msub><mi>σ</mi><mi>k</mi></msub></mrow></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <p>这就是<strong>奈曼分配</strong>（Neyman Allocation），以统计学家Jerzy Neyman命名。它的直觉非常简单：<strong>每层的样本量与该层的规模Nₕ和层内标准差σₕ的乘积成正比</strong>。层越大、层内变异越大，就给这个层分配越多的样本。</p>
 
@@ -174,6 +202,34 @@
 
         <p>这个例子清楚地展示了：当各层方差差异较大时，合理的分配方式可以大幅提升效率。</p>
 
+        <figure>
+            <svg viewBox="0 0 800 340" role="img" aria-labelledby="f5a-t f5a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f5a-t">三种分配方式在 A/B/C 三层的样本量对比</title>
+                <desc id="f5a-d">分组柱状图。A 层规模小、方差小，样本量最少；B 层方差最大，奈曼分配把它的样本量从比例分配的 100 提升到 146；C 层规模最大，三种方法都在 335 左右。</desc>
+                <rect x="0" y="0" width="800" height="340" fill="#fffdf9"/>
+                <line x1="70" y1="280" x2="750" y2="280" stroke="#53676d" stroke-width="2"/>
+                <line x1="70" y1="280" x2="70" y2="40" stroke="#53676d" stroke-width="2"/>
+                <text x="70" y="30" font-size="13" fill="#53676d">样本量 nₕ（层 A/B/C，总 n=500）</text>
+                <rect x="140" y="252" width="30" height="28" fill="#147f80"/>
+                <rect x="176" y="270" width="30" height="10" fill="#d06d4d"/>
+                <rect x="212" y="267" width="30" height="13" fill="#7461ba"/>
+                <rect x="360" y="224" width="30" height="56" fill="#147f80"/>
+                <rect x="396" y="199" width="30" height="81" fill="#d06d4d"/>
+                <rect x="432" y="211" width="30" height="69" fill="#7461ba"/>
+                <rect x="580" y="86" width="30" height="194" fill="#147f80"/>
+                <rect x="616" y="93" width="30" height="187" fill="#d06d4d"/>
+                <rect x="652" y="85" width="30" height="195" fill="#7461ba"/>
+                <text x="191" y="300" text-anchor="middle" font-size="14" fill="#203035">A 层</text>
+                <text x="411" y="300" text-anchor="middle" font-size="14" fill="#203035">B 层（σ 最大）</text>
+                <text x="631" y="300" text-anchor="middle" font-size="14" fill="#203035">C 层</text>
+                <text x="411" y="185" text-anchor="middle" font-size="13" fill="#a1461f">奈曼把 B 层抬到 146</text>
+                <rect x="70" y="316" width="14" height="12" fill="#147f80"/><text x="90" y="327" font-size="13" fill="#203035">比例分配</text>
+                <rect x="200" y="316" width="14" height="12" fill="#d06d4d"/><text x="220" y="327" font-size="13" fill="#203035">奈曼分配</text>
+                <rect x="330" y="316" width="14" height="12" fill="#7461ba"/><text x="350" y="327" font-size="13" fill="#203035">费用最优分配</text>
+            </svg>
+            <figcaption><b>图 5-1</b>　三种分配方式的样本量对比（数值取自上方示例表）。B 层规模居中但方差最大，因此奈曼分配把最多资源投向它，从而使总方差从 0.082 降到 0.055。</figcaption>
+        </figure>
+
         <pre><code>def neyman_allocation(N_h, std_h, n):
     """
     奈曼分配：计算各层最优样本量
@@ -213,10 +269,23 @@ print(f"费用最优: {n_cost_opt}")</code></pre>
 
         <p>为了比较不同抽样设计的效率，统计学家引入了<strong>设计效应</strong>（Design Effect, Deff）的概念。它是目标设计的方差与相同样本量的SRS方差之比：</p>
 
-        <p><strong>Deff = Var(当前设计) / Var(SRS)</strong></p>
+        <div class="math-equation" role="group" aria-label="设计效应定义">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="设计效应公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="设计效应等于当前设计的方差除以相同样本量下简单随机抽样的方差">
+                    <mrow><mi>Deff</mi><mo>=</mo><mfrac><mrow><mi>Var</mi><mo>(</mo><mtext>当前设计</mtext><mo>)</mo></mrow><mrow><mi>Var</mi><mo>(</mo><mtext>SRS</mtext><mo>)</mo></mrow></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <p>对于分层抽样：</p>
-        <p><strong>Deff<sub>分层</sub> = 1 - (σ²<sub>组间</sub> / σ²)</strong></p>
+
+        <div class="math-equation" role="group" aria-label="分层抽样的设计效应">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="分层设计效应公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="分层抽样的设计效应等于 1 减去组间方差占总方差的比例">
+                    <mrow><msub><mi>Deff</mi><mtext>分层</mtext></msub><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msubsup><mi>σ</mi><mtext>组间</mtext><mn>2</mn></msubsup><msup><mi>σ</mi><mn>2</mn></msup></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <p>由于σ²<sub>组间</sub> ≥ 0，所以Deff ≤ 1——分层抽样的效率总是高于（或等于）SRS。层间差异越大，Deff越小，效率提升越明显。</p>
 
@@ -249,6 +318,13 @@ print(f"费用最优: {n_cost_opt}")</code></pre>
             <strong>关键启示</strong>：这个案例说明了一个非常重要的原则——<strong>"公平分配"不等于"等比例分配"</strong>。如果某些子群体的异质性远大于其他群体，为了精确估计整体参数，你需要对这些群体进行"过抽样"（Oversampling）。这在医学研究中也很常见：在研究罕见病时，你通常会对病例组进行过抽样，以确保有足够的统计功效。这看起来"不公平"（病例组占比远高于它在总体中的比例），但从统计效率的角度看是完全合理的。
         </div>
 
+        <div class="widget" id="neyman-demo">
+            <p><strong>交互实验：奈曼分配如何随方差变化？</strong>三层规模 N=[1000, 2000, 7000]，层内标准差 σ=[5, σ_B, 10]，总样本 n=500。拖动滑块改变中间层的 σ_B，再点按钮看样本如何重新分配。</p>
+            <label>σ_B = <input type="range" id="sb" min="5" max="30" value="20" step="1"> <output id="sbval">20</output></label>
+            <button type="button" id="neyman-run">重新计算分配</button>
+            <output id="neyman-out" class="out readout">点击按钮计算。</output>
+        </div>
+
         <h2>实践中的注意事项</h2>
 
         <p>在实际运用分层抽样时，有几点值得特别注意：</p>
@@ -271,8 +347,38 @@ print(f"费用最优: {n_cost_opt}")</code></pre>
             <a href="index.html">📖 返回目录</a>
             <a href="06.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Neyman, J. (1934). On the Two Different Aspects of the Representative Method. <em>Journal of the Royal Statistical Society</em>, 97(4), 558–625. <a href="https://www.jstor.org/stable/2342192">JSTOR 2342192</a>（奈曼分配的原始推导）</li>
+                <li>Cochran, W. G. (1977). <em>Sampling Techniques</em> (3rd ed.). Wiley. （费用约束下的最优分配与设计效应）</li>
+            </ul>
+            <p class="dek">注：本章 A/B/C 三层示范数据、全国教育调查案例与交互实验中的参数均为教学示意，用于演示分配公式的差异，不代表真实调查或 PISA 的官方指标。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var Nh = [1000, 2000, 7000], sigma = [5, 20, 10], total = 10000, n = 500;
+        var out = document.getElementById('neyman-out'), sb = document.getElementById('sb'), sbval = document.getElementById('sbval');
+        function round3(v) { return Math.round(v); }
+        function render() {
+            sigma[1] = Number(sb.value); sbval.textContent = sb.value;
+            var wsum = 0, psum = 0, i;
+            for (i = 0; i < 3; i++) wsum += Nh[i] * sigma[i];
+            var prop = [], ney = [];
+            for (i = 0; i < 3; i++) {
+                prop.push(round3(n * Nh[i] / total));
+                ney.push(round3(n * Nh[i] * sigma[i] / wsum));
+            }
+            out.textContent = '比例分配 = [' + prop.join(', ') + ']，奈曼分配 = [' + ney.join(', ') + ']（A, B, C）。σ_B 越大，B 层分到的样本越多。';
+        }
+        sb.addEventListener('input', render);
+        document.getElementById('neyman-run').addEventListener('click', render);
+    })();
+</script>
 </body>
 </html>
