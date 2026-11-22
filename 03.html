@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第3章 简单随机抽样</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第3章 简单随机抽样</h2>
+        <header class="article-header">
+            <h1>第3章 简单随机抽样</h1>
+            <p class="dek">最基础也最直观的概率抽样：每个个体等概率入选，估计量无偏，误差可算。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。上一章我们建立了抽样的"通用语言"——总体、参数、统计量、误差、置信区间。现在，我们终于要学习第一个具体的抽样方法了。</p>
 
@@ -119,6 +141,27 @@
             <strong>实际应用中的FPC</strong>：在大多数市场调研和民意调查中，总体N通常很大（百万级），样本n通常只有1000左右，抽样比不到0.1%，所以FPC几乎等于1，可以忽略。但在<strong>企业客户调研</strong>（客户总数可能只有几千）、<strong>学校调查</strong>、<strong>工厂质量抽检</strong>等场景中，抽样比可能达到10%甚至更高，这时必须使用FPC。我有一个做企业调研的朋友就踩过这个坑——客户总数只有800家，他抽了200家，算标准误时忘了用FPC，结果把置信区间报宽了，差点被客户质疑专业性。
         </div>
 
+        <figure>
+            <svg viewBox="0 0 800 320" role="img" aria-labelledby="f3a-t f3a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f3a-t">有限总体校正因子随抽样比例的下降</title>
+                <desc id="f3a-d">横轴为抽样比例 f 等于 n 除以 N，从 0 到 1；纵轴为有限总体校正因子 FPC 约等于 1 减 f。当 f 小于 0.05 时 FPC 近似 1 可忽略，当 f 达到 0.3 时 FPC 降到约 0.7，不放回抽样的方差明显更小。</desc>
+                <rect x="0" y="0" width="800" height="320" fill="#fffdf9"/>
+                <line x1="90" y1="280" x2="750" y2="280" stroke="#53676d" stroke-width="2"/>
+                <line x1="90" y1="280" x2="90" y2="40" stroke="#53676d" stroke-width="2"/>
+                <text x="750" y="302" text-anchor="end" font-size="13" fill="#53676d">抽样比例 f = n / N</text>
+                <text x="70" y="50" text-anchor="end" font-size="13" fill="#53676d">FPC</text>
+                <path d="M90,50 C300,120 500,210 750,280" fill="none" stroke="#147f80" stroke-width="3"/>
+                <line x1="123" y1="280" x2="123" y2="58" stroke="#d06d4d" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <text x="128" y="52" font-size="13" fill="#d06d4d">f=0.05 → FPC≈0.95（可忽略）</text>
+                <line x1="288" y1="280" x2="288" y2="145" stroke="#7461ba" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <text x="293" y="140" font-size="13" fill="#5b21b6">f=0.30 → FPC≈0.70（不可忽略）</text>
+                <text x="90" y="302" font-size="13" fill="#53676d">0</text>
+                <text x="750" y="270" text-anchor="end" font-size="13" fill="#53676d">1</text>
+                <text x="420" y="24" text-anchor="middle" font-size="14" fill="#53676d">抽样比越大，不放回抽样相对有放回的信息增益越明显</text>
+            </svg>
+            <figcaption><b>图 3-1</b>　有限总体校正因子 FPC ≈ 1 − f 随抽样比例的变化（教学示意）。当 f 不大（&lt;5%）时 FPC 近似为 1，SRSWOR 与 SRSWR 几乎无差别；抽样比越大，FPC 的修正越关键。</figcaption>
+        </figure>
+
         <h2>估计量及其性质</h2>
 
         <h3>均值的估计</h3>
@@ -129,7 +172,13 @@
 
         <p>它的方差（即估计量的方差，反映了估计的波动性）为：</p>
 
-        <p><strong>Var(x̄) = (σ²/n) × (N-n)/(N-1)</strong></p>
+        <div class="math-equation" role="group" aria-label="样本均值的方差">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="样本均值方差公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="样本均值的方差等于 sigma 平方除以 n 再乘以 N 减 n 除以 N 减 1">
+                    <mrow><mi>Var</mi><mo>(</mo><mover><mi>y</mi><mo>‾</mo></mover><mo>)</mo><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac><mo>·</mo><mfrac><mrow><mi>N</mi><mo>−</mo><mi>n</mi></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <p>由于总体方差σ²通常未知，我们用样本方差s²来代替：</p>
 
@@ -216,9 +265,40 @@ print(f"d=±3%, N=10000: n = {sample_size_srs(0.03, N=10000)}") # 约969</code><
 
         <p>基于这个思路，统计学家给出了一个至今仍被津津乐道的估计量。设缴获的n辆坦克序列号为 x₁, x₂, ..., xₙ，其中的最大值为M，则坦克总数N的估计为：</p>
 
-        <p><strong>N̂ = M + (M - n) / n = M × (1 + 1/n) - 1</strong></p>
+        <div class="math-equation" role="group" aria-label="德国坦克问题估计量">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="坦克总数估计公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="坦克总数估计 N 帽等于最大值 M 加上 M 减 n 除以 n">
+                    <mrow><mover><mi>N</mi><mo>^</mo></mover><mo>=</mo><mi>M</mi><mo>+</mo><mfrac><mrow><mi>M</mi><mo>−</mo><mi>n</mi></mrow><mi>n</mi></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <p>这个估计量的直觉是这样的：如果坦克是从1到N按顺序编号的，那么缴获坦克中的最大值M应该"接近"N，但通常会略小一些。平均而言，M与N之间的差距大约为 (N - M) / n，因此我们在这个差距上做一个修正。</p>
+
+        <figure>
+            <svg viewBox="0 0 800 260" role="img" aria-labelledby="f3b-t f3b-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f3b-t">德国坦克问题：用缴获坦克的最大序列号估计总产量</title>
+                <desc id="f3b-d">一条从序列号 1 到 N 的数轴，五个圆点代表缴获坦克的序列号 42、78、103、157、201，最右侧圆点为样本最大值 M=201。M 与真实产量 N 之间的空隙用双向箭头标出，估计值在此基础上向 N 方向修正。</desc>
+                <rect x="0" y="0" width="800" height="260" fill="#fffdf9"/>
+                <line x1="80" y1="140" x2="720" y2="140" stroke="#53676d" stroke-width="2"/>
+                <text x="80" y="172" text-anchor="middle" font-size="13" fill="#53676d">1</text>
+                <text x="720" y="172" text-anchor="middle" font-size="13" fill="#53676d">N=250</text>
+                <circle cx="185" cy="140" r="8" fill="#147f80"/>
+                <circle cx="278" cy="140" r="8" fill="#147f80"/>
+                <circle cx="342" cy="140" r="8" fill="#147f80"/>
+                <circle cx="481" cy="140" r="8" fill="#147f80"/>
+                <circle cx="594" cy="140" r="10" fill="#d06d4d"/>
+                <text x="594" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#d06d4d">M=201</text>
+                <line x1="594" y1="150" x2="594" y2="185" stroke="#d06d4d" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <line x1="720" y1="150" x2="720" y2="185" stroke="#7461ba" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path d="M594,178 L720,178" stroke="#7461ba" stroke-width="1.5"/>
+                <path d="M594,178 l10,-5 v10 z" fill="#7461ba"/>
+                <path d="M720,178 l-10,-5 v10 z" fill="#7461ba"/>
+                <text x="657" y="205" text-anchor="middle" font-size="13" fill="#5b21b6">需要修正的空隙</text>
+                <text x="400" y="235" text-anchor="middle" font-size="13" fill="#916c22">估计量  ň = M + (M − n)/n  = 201 + 196/5 ≈ 240</text>
+            </svg>
+            <figcaption><b>图 3-2</b>　德国坦克问题的估计逻辑（数值为教学示意）。样本最大值 M 通常略小于真实产量 N，估计量把这段平均空隙 (M − n)/n 补回去，从而得到接近真值的估计。</figcaption>
+        </figure>
 
         <p>通过这种方法——后来被称为"德国坦克问题"（German Tank Problem）——统计学家估计出1942年德军每月生产约246辆坦克，与实际生产数据（约245辆）惊人地接近。而同期情报部门通过传统手段估算的数字是每月约1400辆，高估了近6倍。</p>
 
@@ -241,6 +321,13 @@ print(f"估计坦克总数: {est:.0f}")
 
         <div class="warning">
             <strong>重要前提</strong>：德国坦克问题的方法之所以有效，依赖于一个关键假设——<strong>序列号是连续的且缴获过程近似于随机抽样</strong>。如果德国人不是顺序编号（比如用了随机编号），或者缴获的坦克不是随机样本（比如总是缴获早期型号），这个方法就会失效。这提醒我们：任何统计推断的有效性都建立在前提假设之上——假设错了，结论就不可靠。我见过不少人在数据分析中盲目套用公式，从不检查前提条件，这是非常危险的。
+        </div>
+
+        <div class="widget" id="tank-demo">
+            <p><strong>交互实验：德国坦克问题</strong>——真实产量隐藏在数据背后（教学设定 N=250）。每次从 1…N 中随机缴获 5 辆坦克，仅凭序列号做估计。</p>
+            <button type="button" id="tank-run">随机缴获 5 辆并估计</button>
+            <button type="button" class="secondary" id="tank-many">模拟 200 次看平均</button>
+            <output id="tank-out" class="out readout">点击按钮开始。</output>
         </div>
 
         <h2>SRS的优缺点</h2>
@@ -276,8 +363,44 @@ print(f"估计坦克总数: {est:.0f}")
             <a href="index.html">📖 返回目录</a>
             <a href="04.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Cochran, W. G. (1977). <em>Sampling Techniques</em> (3rd ed.). Wiley. （SRSWR/SRSWOR 的方差与有限总体校正）</li>
+                <li>Ruggles, R. &amp; Brodie, H. (1947). An Empirical Approach to Economic Intelligence in World War II. <em>Journal of the American Statistical Association</em>, 42(237), 72–91. （德国坦克问题的原始分析）</li>
+            </ul>
+            <p class="dek">注：本章“德国坦克问题”中的产量数字（1942 年月产约 246 辆 vs 情报估算约 1400 辆）来自上条 JASA 论文；交互实验中的 N=250 为教学设定，不指代任何真实历史数据。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var N = 250, n = 5, out = document.getElementById('tank-out');
+        function draw() {
+            var pool = [], picked = [], i, j;
+            for (i = 1; i <= N; i++) pool.push(i);
+            for (i = 0; i < n; i++) {
+                j = Math.floor(Math.random() * pool.length);
+                picked.push(pool[j]);
+                pool.splice(j, 1);
+            }
+            return picked;
+        }
+        function estimate(s) { var M = Math.max.apply(null, s); return M + (M - n) / n; }
+        document.getElementById('tank-run').addEventListener('click', function () {
+            var s = draw();
+            out.textContent = '缴获序列号 ' + s.join(', ') + '，最大值 M=' + Math.max.apply(null, s)
+                + '，估计总产量 ň≈' + estimate(s).toFixed(1) + '（真实 N=250）。';
+        });
+        document.getElementById('tank-many').addEventListener('click', function () {
+            var tot = 0, r;
+            for (r = 0; r < 200; r++) tot += estimate(draw());
+            out.textContent = '200 次模拟的平均估计 ň≈' + (tot / 200).toFixed(1) + '（真实 N=250）。';
+        });
+    })();
+</script>
 </body>
 </html>
