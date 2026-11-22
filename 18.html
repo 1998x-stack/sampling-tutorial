@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第18章 敏感问题抽样</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第18章 敏感问题抽样</h2>
+        <header class="article-header">
+            <h1>第18章 敏感问题抽样</h1>
+            <p class="dek">让诚实回答变得安全：随机化应答、项目计数与加性噪声如何以精度换取真实。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。今天我们来探讨抽样调查中最棘手也最有趣的话题之一——<strong>敏感问题抽样</strong>。什么是敏感问题？吸毒、性行为、逃税、堕胎、政治献金……任何让受访者感到尴尬、羞耻、有风险或可能带来法律后果的问题，都是敏感问题。</p>
 
@@ -60,6 +82,37 @@
 
         <p>RRT的核心创意非常巧妙：通过一个随机装置（如硬币、骰子、有编号的球）来决定受访者回答哪个问题，而访问员不知道随机装置的结果。这样，访问员看到的是一个"是/否"的回答，但无法知道这个回答是针对敏感问题还是非敏感问题的。受访者因此获得了"否认的遮蔽"——即使回答了"是"，也可以解释为"我只是倒霉抽到了那个无关的问题"。</p>
 
+        <figure>
+            <svg viewBox="0 0 800 300" role="img" aria-labelledby="f18a-t f18a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f18a-t">随机化应答技术的机制</title>
+                <desc id="f18a-d">受访者私下使用随机装置，以概率 p 回答敏感问题、以概率 1-p 回答无关问题；访问员只记录最终的“是/否”，无法区分回答的是哪个问题，因此受访者的隐私得到保护。</desc>
+                <rect x="0" y="0" width="800" height="300" fill="#fffdf9"/>
+                <rect x="30" y="120" width="120" height="60" rx="12" fill="#e8f5f0" stroke="#147f80" stroke-width="2"/>
+                <text x="90" y="146" text-anchor="middle" font-size="14" fill="#203035">受访者</text>
+                <text x="90" y="166" text-anchor="middle" font-size="12" fill="#53676d">私下使用随机装置</text>
+                <path d="M150,150 L210,150" stroke="#53676d" stroke-width="2"/>
+                <path d="M210,150 l-10,-5 v10 z" fill="#53676d"/>
+                <rect x="212" y="128" width="120" height="44" rx="12" fill="#f3f0ff" stroke="#7461ba" stroke-width="2"/>
+                <text x="272" y="155" text-anchor="middle" font-size="13" fill="#5b21b6">随机装置</text>
+                <path d="M332,140 C390,140 390,70 450,70" fill="none" stroke="#d06d4d" stroke-width="2"/>
+                <path d="M450,70 l-10,-5 v10 z" fill="#d06d4d"/>
+                <text x="386" y="96" font-size="13" fill="#a1461f">概率 p</text>
+                <path d="M332,162 C390,162 390,232 450,232" fill="none" stroke="#147f80" stroke-width="2"/>
+                <path d="M450,232 l-10,-5 v10 z" fill="#147f80"/>
+                <text x="386" y="214" font-size="13" fill="#147f80">概率 1−p</text>
+                <rect x="452" y="44" width="180" height="52" rx="12" fill="#fdf3ee" stroke="#d06d4d" stroke-width="2"/>
+                <text x="542" y="76" text-anchor="middle" font-size="13" fill="#a1461f">问题 A（敏感）</text>
+                <rect x="452" y="206" width="180" height="52" rx="12" fill="#e8f5f0" stroke="#147f80" stroke-width="2"/>
+                <text x="542" y="238" text-anchor="middle" font-size="13" fill="#147f80">问题 B（无关）</text>
+                <rect x="650" y="120" width="130" height="60" rx="12" fill="#fff9d6" stroke="#e0a800" stroke-width="2"/>
+                <text x="715" y="146" text-anchor="middle" font-size="13" fill="#7a5a00">访问员只看到</text>
+                <text x="715" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#7a5a00">是 / 否</text>
+                <path d="M632,70 C680,70 700,120 706,140" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path d="M632,232 C680,232 700,180 706,160" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="4 4"/>
+            </svg>
+            <figcaption><b>图 18-1</b>　RRT 的核心机制：随机装置决定回答哪个问题，但结果不对访问员公开。两条回答路径在访问员眼里不可区分，因此“是”不再等于“承认敏感行为”，诚实的风险被降低。</figcaption>
+        </figure>
+
         <h3>Warner模型（1965）</h3>
         <p>这是RRT的经典模型，由统计学家Stanley Warner于1965年提出。受访者被要求用一枚不透明的硬币（或随机数生成器）来决定回答哪个问题：</p>
         <ul>
@@ -67,6 +120,14 @@
             <li><strong>问题B（相反）</strong>："我没有使用过海洛因。"</li>
         </ul>
         <p>受访者掷硬币，如果正面朝上（概率p）则回答问题A，反面朝上（概率1-p）则回答问题B。访问员只记录"是"或"否"，不知道掷硬币的结果。</p>
+
+        <div class="math-equation" role="group" aria-label="Warner 模型估计量">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="Warner 估计量公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="敏感比例估计 pi 帽等于观测到是 的比例 lambda 帽减 (1 减 p)，再除以 (2p 减 1)">
+                    <mrow><mover><mi>π</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><mover><mi>λ</mi><mo>^</mo></mover><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mrow><mn>2</mn><mi>p</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code># Warner模型估计与方差计算
 
@@ -148,6 +209,14 @@ print(f"标准误: {se:.3f}")
 
         <p>例如，想要调查是否为LGBTQ+群体，你可以这样设计：</p>
 
+        <div class="math-equation" role="group" aria-label="列表实验估计量">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="列表实验估计量公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="敏感项比例估计等于实验组平均计数减控制组平均计数">
+                    <mrow><mover><mi>π</mi><mo>^</mo></mover><mo>=</mo><msub><mover><mi>y</mi><mo>‾</mo></mover><mtext>实验</mtext></msub><mo>−</mo><msub><mover><mi>y</mi><mo>‾</mo></mover><mtext>控制</mtext></msub></mrow>
+                </math>
+            </div>
+        </div>
+
         <pre><code>控制组（仅非敏感项）：
   我出生于1980年之前
   我在农村长大
@@ -184,6 +253,13 @@ print(f"标准误: {se:.3f}")
 
         <div class="warning">
             <strong>受訪者的理解门槛</strong>：我在实际项目中曾使用过RRT方法，发现一个重要的实操经验——很多受访者无法理解这套复杂的随机化机制。他们虽然看到掷了硬币，但不理解"硬币结果不告诉访问员"如何保护隐私。有些人甚至认为"如果我掷到正面，岂不成了我要承认自己吸毒？" 这提醒我们：RRT方法实施前，必须安排充分的前置说明，最好用通俗的类比（比如投票的保密性）来帮助受访者理解机制。如果受访者不信任这套机制，方法失效。
+        </div>
+
+        <div class="widget" id="rrt-demo">
+            <p><strong>交互实验：隐私与精度的取舍</strong>——Warner 估计量 π̂ = (λ̂ − (1−p))/(2p−1)，其方差中标有一个放大因子 p(1−p)/(2p−1)²。拖动 p 看这一项如何变化。</p>
+            <label>p = <input type="range" id="rp" min="0.55" max="0.95" step="0.01" value="0.7"> <output id="rpval">0.70</output></label>
+            <button type="button" id="rrt-run">计算放大因子</button>
+            <output id="rrt-out" class="out readout">点击按钮计算。</output>
         </div>
 
         <h2>匿名调查方法</h2>
@@ -240,8 +316,32 @@ print(f"标准误: {se:.3f}")
             <a href="index.html">📖 返回目录</a>
             <a href="19.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Warner, S. L. (1965). Randomized Response: A Survey Technique for Eliminating Evasive Answer Bias. <em>Journal of the American Statistical Association</em>, 60(309), 63–69.</li>
+                <li>Lensvelt-Mulders, G. J. L. M. 等 (2005). Meta-Analysis of Randomized Response Research: 35 Years of Validation. <em>Sociological Methods &amp; Research</em>, 33(3), 319–348.</li>
+            </ul>
+            <p class="dek">注：本章吸毒率、RRT 与匿名问卷的比例差异以及交互实验中的 p 均为教学示意，用于说明社会期望偏差与精度损失的机制，不代表任何真实调查的官方数据。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var p = document.getElementById('rp'), pv = document.getElementById('rpval'), out = document.getElementById('rrt-out');
+        function render() {
+            var P = Number(p.value);
+            pv.textContent = P.toFixed(2);
+            var amp = P * (1 - P) / Math.pow(2 * P - 1, 2);
+            out.textContent = 'p=' + P.toFixed(2) + ' 时，方差放大因子 p(1−p)/(2p−1)² ≈ ' + amp.toFixed(3)
+                + '；p 越接近 0.5 隐私保护越强但方差越大，越接近 1 方差越小但隐私越弱。';
+        }
+        p.addEventListener('input', render);
+        document.getElementById('rrt-run').addEventListener('click', render);
+    })();
+</script>
 </body>
 </html>

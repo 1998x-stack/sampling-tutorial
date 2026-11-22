@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第19章 不等概率抽样</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第19章 不等概率抽样</h2>
+        <header class="article-header">
+            <h1>第19章 不等概率抽样</h1>
+            <p class="dek">让入选概率与规模成正比：PPS、Hansen-Hurwitz 与 Horvitz-Thompson 估计量。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。到目前为止，我们讨论的所有概率抽样方法——简单随机抽样、分层抽样、系统抽样、整群抽样——都有一个隐含假设：总体中的每个单元入选样本的概率是相等的。但现实世界中有太多场景，等概率假设既不现实也不高效。</p>
 
@@ -59,6 +81,14 @@
         <p><strong>πPS抽样</strong>的核心思想非常直接：总体中第i个单元的入选概率π<sub>i</sub>与它的规模度量（size measure）x<sub>i</sub>成正比。这里的"规模"可以是企业员工数、学校的学生数、医院的床位数、城市的人口数等。</p>
 
         <p>假设总体有N个单元，每个单元的规模为x<sub>i</sub>，总规模为X = Σx<sub>i</sub>。如果我们抽取n个样本，在不放回πPS抽样中，每个单元的入选概率为：</p>
+
+        <div class="math-equation" role="group" aria-label="πPS 入选概率">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="πPS 入选概率公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="第 i 个单元的入选概率 pi_i 等于 n 乘 x_i 除以 X">
+                    <mrow><msub><mi>π</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mi>n</mi><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>X</mi></mfrac><mo>,</mo><mspace width="1.2em"/><mi>X</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>x</mi><mi>i</mi></msub></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code>πPS抽样——入选概率
 
@@ -86,6 +116,32 @@
             <li><strong>Step 3</strong>：在区间[0, X/n]内随机生成一个起点r（其中X是总规模，n是样本量）</li>
             <li><strong>Step 4</strong>：选取累积规模达到 r, r+X/n, r+2X/n, ..., r+(n-1)X/n 的那些单元</li>
         </ol>
+
+        <figure>
+            <svg viewBox="0 0 800 260" role="img" aria-labelledby="f19a-t f19a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f19a-t">累积规模法实施 PPS 系统抽样</title>
+                <desc id="f19a-d">六个单元按规模占11不等宽度的区间，规模大的单元占的区间越长。在总区间上以等距 X/n 取三个样本点，大单元跨越的区间更长，因而被抽中的概率更大。</desc>
+                <rect x="0" y="0" width="800" height="260" fill="#fffdf9"/>
+                <rect x="50" y="110" width="70" height="60" fill="#e8f5f0" stroke="#147f80" stroke-width="2"/>
+                <rect x="120" y="110" width="35" height="60" fill="#f3f0ff" stroke="#7461ba" stroke-width="2"/>
+                <rect x="155" y="110" width="175" height="60" fill="#e8f5f0" stroke="#147f80" stroke-width="2"/>
+                <rect x="330" y="110" width="105" height="60" fill="#fdf3ee" stroke="#d06d4d" stroke-width="2"/>
+                <rect x="435" y="110" width="280" height="60" fill="#e8f5f0" stroke="#147f80" stroke-width="2"/>
+                <rect x="715" y="110" width="35" height="60" fill="#f3f0ff" stroke="#7461ba" stroke-width="2"/>
+                <text x="85" y="98" text-anchor="middle" font-size="12" fill="#53676d">单位1</text>
+                <text x="155" y="196" text-anchor="middle" font-size="12" fill="#53676d">1</text>
+                <text x="305" y="98" text-anchor="middle" font-size="12" fill="#53676d">单位3</text>
+                <text x="510" y="196" text-anchor="middle" font-size="12" fill="#53676d">单位5（规模最大）</text>
+                <circle cx="150" cy="140" r="9" fill="#d06d4d"/>
+                <circle cx="283" cy="140" r="9" fill="#d06d4d"/>
+                <circle cx="517" cy="140" r="9" fill="#d06d4d"/>
+                <line x1="150" y1="216" x2="283" y2="216" stroke="#53676d" stroke-width="1.5"/>
+                <line x1="283" y1="216" x2="517" y2="216" stroke="#53676d" stroke-width="1.5"/>
+                <text x="400" y="238" text-anchor="middle" font-size="13" fill="#916c22">抽样间隔 X/n 等长；单元规模越大，区间越长，越可能落入选点</text>
+                <text x="85" y="196" text-anchor="middle" font-size="12" fill="#53676d">规模 xᵢ 不等</text>
+            </svg>
+            <figcaption><b>图 19-1</b>　累积规模法（教学示意）。每个单元的区间宽度正比于规模 xᵢ；在等距选点下，大单元跨越更多区间，因而入选概率 πᵢ = n·xᵢ/X 更大。红点为一次抽样选中的位置。</figcaption>
+        </figure>
 
         <div class="tip">
             <strong>实际案例</strong>：我参与过的一个全国工业企业调查，就是用PPS系统抽样。我们把全国规上工业企业按员工数排序，用累积规模法每50万人抽取一家企业。结果年营收超过100亿的超大型企业几乎全被抽中，中型企业按概率部分入样，而小微企业如果所在规模段足够密集也有可能入选。最终样本虽然只有2000家企业，但覆盖了全国工业总产值的约40%。如果用等概率抽样，要达到同样的覆盖率估计需要上万样本。
@@ -132,6 +188,14 @@
 
         <p>当你在不等概率抽样中使用<strong>有放回</strong>（with replacement）抽样时，Hansen和Hurwitz在1943年提出了一个非常优雅的估计量。它的核心思想是：每个被抽中单元的观测值除以其被选中概率，然后用这些"加权值"的平均来估计总体总量。</p>
 
+        <div class="math-equation" role="group" aria-label="Hansen-Hurwitz 估计">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="Hansen-Hurwitz 估计公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="Hansen-Hurwitz 总量估计等于样本中每个单元的观测值除以入选概率之和，再除以样本量">
+                    <mrow><msub><mover><mi>τ</mi><mo>^</mo></mover><mtext>HH</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mfrac><msub><mi>y</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mfrac></mrow>
+                </math>
+            </div>
+        </div>
+
         <pre><code># Python：Hansen-Hurwitz估计示例
         import numpy as np
 
@@ -163,6 +227,14 @@
         <p>如果说有放回PPS中的Hansen-Hurwitz估计很重要，那Horvitz-Thompson（HT）估计在抽样理论中的地位则更加核心。HT估计器适用于任何<strong>不放回</strong>的不等概率抽样设计，而且被证明是总体总体的<strong>无偏估计</strong>，只要所有包含概率（inclusion probability）均为正数。</p>
 
         <p>HT估计的公式惊人的简洁：</p>
+
+        <div class="math-equation" role="group" aria-label="Horvitz-Thompson 估计">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="Horvitz-Thompson 估计公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" class="math-inline" aria-label="Horvitz-Thompson 总量估计等于样本中每个单元的观测值除以它的包含概率之和">
+                    <mrow><msub><mover><mi>τ</mi><mo>^</mo></mover><mtext>HT</mtext></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>s</mi></mrow></munder><mfrac><msub><mi>y</mi><mi>i</mi></msub><msub><mi>π</mi><mi>i</mi></msub></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code>Horvitz-Thompson估计
 
@@ -198,6 +270,12 @@
             <strong>2. 极端大单元</strong>：当某个单元的规模远大于其他所有单元时（比如一个行业巨头占了全行业50%的规模），它会以π≈1的概率被抽中。这不是问题，但如果该单元的响应很低或数据质量差，它对总体估计的影响会非常大。必选单元应作为"确保调查"的对象。
             <br><br>
             <strong>3. 不放回PPS的方差估计</strong>：不放回PPS的联合包含概率π_ij计算起来非常复杂（尤其是PPS系统抽样），这使得HT方差估计在实践中难以计算。常用的替代方案是使用"简化方差估计"或"重抽样方法"（如刀切法、Bootstrap）来近似方差。
+        </div>
+
+        <div class="widget" id="pps-demo">
+            <p><strong>交互实验：倒概率加权的威力</strong>——总体 6 家企业，规模 x=[2,1,5,3,8,1]，产值 y=[20,15,80,30,120,10]。按规模不放回抽 2 家，对比“简单放大”与 HT 估计。</p>
+            <button type="button" id="pps-run">按 PPS 抽 2 家</button>
+            <output id="pps-out" class="out readout">点击按钮抽一次样本。</output>
         </div>
 
         <h2>不等概率抽样的实践总结</h2>
@@ -246,15 +324,49 @@
 
         <p>不等概率抽样是抽样理论中一个重要的拓展——它承认"有些单元比别的单元更重要"，并利用这个信息来优化设计。我们从πPS抽样和PPS系统抽样出发，介绍了Hansen-Hurwitz估计和Horvitz-Thompson估计这两个核心工具。HT估计器的简洁与普适性使其成为抽样理论中最优雅的成果之一：只要知道入选概率，加权即可无偏。但要注意，不等概率抽样的实施成本和对辅助数据质量的要求都不低，需要在实践中权衡利弊。</p>
 
-        <p>不等概率抽华为我们解决了很多实际问题，但还有一个更棘手的问题：当某些子总体的样本量非常小——比如一个县只有几十个样本——即使使用了最佳设计，直接估计也不可靠。这就是下一章的主题：<strong>小域估计</strong>（Small Area Estimation），它旨在用间接但聪明的方法来解决"样本量不足"的困境。</p>
+        <p>不等概率抽样为我们解决了很多实际问题，但还有一个更棘手的问题：当某些子总体的样本量非常小——比如一个县只有几十个样本——即使使用了最佳设计，直接估计也不可靠。这就是下一章的主题：<strong>小域估计</strong>（Small Area Estimation），它旨在用间接但聪明的方法来解决"样本量不足"的困境。</p>
 
         <div class="footer-nav">
             <a href="18.html">← 上一章</a>
             <a href="index.html">📖 返回目录</a>
             <a href="20.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Hansen, M. H. &amp; Hurwitz, W. N. (1943). On the Theory of Sampling from Finite Populations. <em>Annals of Mathematical Statistics</em>, 14(4), 333–362.</li>
+                <li>Horvitz, D. G. &amp; Thompson, D. J. (1952). A Generalization of Sampling Without Replacement from a Finite Universe. <em>Journal of the American Statistical Association</em>, 47(260), 663–685.</li>
+            </ul>
+            <p class="dek">注：本章企业调查案例与交互实验中的 6 家企业规模、产值为教学示意，用于对比简单放大与 HT 估计的差异，不代表真实经济调查数据。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var x = [2, 1, 5, 3, 8, 1], y = [20, 15, 80, 30, 120, 10];
+        var X = 20, n = 2, N = 6, trueTotal = 275, out = document.getElementById('pps-out');
+        function pick() {
+            var pool = [0, 1, 2, 3, 4, 5], idx = [], k, i, tot, r, acc, p;
+            for (k = 0; k < n; k++) {
+                tot = 0;
+                for (i = 0; i < pool.length; i++) tot += x[pool[i]];
+                r = Math.random() * tot; acc = 0; p = pool.length - 1;
+                for (i = 0; i < pool.length; i++) { acc += x[pool[i]]; if (r <= acc) { p = i; break; } }
+                idx.push(pool[p]); pool.splice(p, 1);
+            }
+            return idx;
+        }
+        document.getElementById('pps-run').addEventListener('click', function () {
+            var idx = pick(), i, ht = 0, s = 0;
+            for (i = 0; i < idx.length; i++) { ht += y[idx[i]] / (n * x[idx[i]] / X); s += y[idx[i]]; }
+            var naive = (N / n) * s;
+            out.textContent = '抽中企业 #' + (idx[0] + 1) + '、#' + (idx[1] + 1) + '：HT 估计总量 ≈ '
+                + ht.toFixed(0) + '，简单放大估计 ≈ ' + naive.toFixed(0) + '（真实总量 = ' + trueTotal + '）。';
+        });
+    })();
+</script>
 </body>
 </html>
