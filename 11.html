@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第11章 抽样权重（下）</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第11章 抽样权重（下）</h2>
+        <header class="article-header">
+            <h1>第11章 抽样权重（下）</h1>
+            <p class="dek">基础权重只依赖入选概率；无回答调整、事后分层与 Raking 校准负责修正收集环节的“意外”，但校准并非万能。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。上一章我们学习了基础权重——它只依赖于<strong>抽样的入选概率</strong>。但现实调查中，基础权重往往是不够的。为什么呢？两个原因：第一，总有一些人被抽中了但不回答（无回答）；第二，我们通常掌握一些总体的"已知信息"可以用来提高估计的精度（事后校准）。</p>
 
@@ -54,7 +76,15 @@
 
         <p>无回答（Nonresponse）几乎是所有调查的"宿命"——不论你的抽样设计多么精美，总有一些人不愿意参加、联系不上或无法完成问卷。无回答导致的最严重问题不是样本量减少（当然这也是个问题），而是<strong>选择性偏差</strong>：不回答的人与回答的人可能系统性地不同。</p>
 
-        <p>无回答调整权重的思想是：在无回答率较高的群体中，给回答者分配更大的权重，以"弥补"他们没有代表到的那些无回答者。</p>
+        <p>无回答调整权重的思想是：在无回答率较高的群体中，给回答者分配更大的权重，以“弥补”他们没有代表到的那些无回答者。</p>
+
+        <div class="math-equation" role="group" aria-label="无回答调整权重">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="无回答调整权重公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="调整后权重等于基础权重乘以调整单元 h 内应答率 r h 的倒数">
+                    <mrow><msub><mi>w</mi><mrow><mtext>adj</mtext><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>w</mi><mrow><mtext>base</mtext><mo>,</mo><mi>i</mi></mrow></msub><mo>×</mo><mfrac><mn>1</mn><msub><mi>r</mi><mi>h</mi></msub></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code>无回答调整后的权重
 
@@ -79,9 +109,40 @@
 
         <p>这里的关键假设是：<strong>在同一调整单元内，回答者和无回答者是相似的</strong>（Missing At Random within cell, MAR）。如果这个假设不成立——比如在同一个年龄-性别组内，高收入者不愿意回答而低收入者愿意——那么调整后仍然会有偏差。</p>
 
+        <figure>
+            <svg viewBox="0 0 800 300" role="img" aria-labelledby="f11a-t f11a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f11a-t">无回答调整：应答率越低，回答者的权重被放大越多</title>
+                <desc id="f11a-d">两个调整单元。单元一应答率 80%，权重放大 1.25 倍；单元二应答率 40%，权重放大 2.5 倍。权重乘以应答率倒数后，两个单元所代表的总体人数恢复到原始配额。</desc>
+                <rect x="0" y="0" width="800" height="300" fill="#fffdf9"/>
+                <text x="400" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#203035">无回答调整：w<sub>adj</sub> = w<sub>base</sub> × (1 / r<sub>h</sub>)</text>
+                <rect x="70" y="70" width="300" height="170" fill="#e8f5f0" stroke="#147f80" stroke-width="2"/>
+                <text x="220" y="98" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0e5f60">单元 A：应答率 r=80%</text>
+                <text x="220" y="128" text-anchor="middle" font-size="12.5" fill="#203035">基础权重 w<sub>base</sub> = 20</text>
+                <text x="220" y="154" text-anchor="middle" font-size="12.5" fill="#203035">1 / 0.80 = 1.25</text>
+                <text x="220" y="186" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0e5f60">调整后 w<sub>adj</sub> = 25</text>
+                <text x="220" y="214" text-anchor="middle" font-size="12" fill="#53676d">应答充分 → 放大少</text>
+                <rect x="430" y="70" width="300" height="170" fill="#fdf3ee" stroke="#d06d4d" stroke-width="2"/>
+                <text x="580" y="98" text-anchor="middle" font-size="13.5" font-weight="700" fill="#a1461f">单元 B：应答率 r=40%</text>
+                <text x="580" y="128" text-anchor="middle" font-size="12.5" fill="#203035">基础权重 w<sub>base</sub> = 20</text>
+                <text x="580" y="154" text-anchor="middle" font-size="12.5" fill="#203035">1 / 0.40 = 2.50</text>
+                <text x="580" y="186" text-anchor="middle" font-size="13.5" font-weight="700" fill="#a1461f">调整后 w<sub>adj</sub> = 50</text>
+                <text x="580" y="214" text-anchor="middle" font-size="12" fill="#53676d">应答不足 → 放大多（方差风险也更大）</text>
+                <text x="400" y="272" text-anchor="middle" font-size="12.5" fill="#53676d">调整后每个回答者代表“原配额中的人数 + 未回答的那部分人”</text>
+            </svg>
+            <figcaption><b>图 11-1</b>　无回答调整：同样基础权重 20，应答率 80% 的单元放大到 25，应答率 40% 的单元放大到 50。放大倍数越大，说明该单元缺口越大，方差风险也越高。（教学示意）</figcaption>
+        </figure>
+
         <h2>事后分层与校准</h2>
 
         <p>事后分层（Post-stratification）是校准（Calibration）中最经典的一种。它的思路是：利用总体已知的边缘分布信息，对样本的权重进行调整，使加权后的样本分布与总体分布一致。</p>
+
+        <div class="math-equation" role="group" aria-label="事后分层校准的矩条件">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="校准矩条件公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="校准要求加权后辅助变量 x 的样本总量等于已知的总体总量 X：即各样本权重乘以其辅助变量值之和等于总体总量">
+                    <mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>s</mi></mrow></munder><msub><mi>w</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><mi>U</mi></mrow></munder><msub><mi>x</mi><mi>k</mi></msub></mrow>
+                </math>
+            </div>
+        </div>
 
         <p>更高级的校准方法包括：</p>
 
@@ -146,6 +207,33 @@
             </tbody>
         </table>
 
+        <figure>
+            <svg viewBox="0 0 800 320" role="img" aria-labelledby="f11b-t f11b-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f11b-t">在线调查样本的年龄分布在校准前后的变化</title>
+                <desc id="f11b-d">三组条形。原始样本中 18-30 岁占 52%、31-49 岁占 40%、50-65 岁占 8%；总体真实分布依次为 25%、45%、30%；按年龄性别校准后样本分布回到 25%、45%、30%，与总体一致。</desc>
+                <rect x="0" y="0" width="800" height="320" fill="#fffdf9"/>
+                <text x="400" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#203035">按年龄校准前后：让样本分布对齐总体</text>
+                <line x1="80" y1="250" x2="760" y2="250" stroke="#53676d" stroke-width="2"/>
+                <line x1="80" y1="250" x2="80" y2="56" stroke="#53676d" stroke-width="2"/>
+                <g font-size="12" fill="#203035">
+                    <rect x="120" y="146" width="36" height="104" fill="#d06d4d"/><text x="138" y="140" text-anchor="middle" fill="#a1461f">52%</text>
+                    <rect x="160" y="170" width="36" height="80" fill="#d06d4d"/><text x="178" y="164" text-anchor="middle" fill="#a1461f">40%</text>
+                    <rect x="200" y="234" width="36" height="16" fill="#d06d4d"/><text x="218" y="228" text-anchor="middle" fill="#a1461f">8%</text>
+                    <rect x="360" y="200" width="36" height="50" fill="#147f80"/><text x="378" y="194" text-anchor="middle" fill="#0e5f60">25%</text>
+                    <rect x="400" y="160" width="36" height="90" fill="#147f80"/><text x="418" y="154" text-anchor="middle" fill="#0e5f60">45%</text>
+                    <rect x="440" y="190" width="36" height="60" fill="#147f80"/><text x="458" y="184" text-anchor="middle" fill="#0e5f60">30%</text>
+                    <rect x="600" y="200" width="36" height="50" fill="#cbd8d4"/><text x="618" y="194" text-anchor="middle" fill="#53676d">25%</text>
+                    <rect x="640" y="160" width="36" height="90" fill="#cbd8d4"/><text x="658" y="154" text-anchor="middle" fill="#53676d">45%</text>
+                    <rect x="680" y="190" width="36" height="60" fill="#cbd8d4"/><text x="698" y="184" text-anchor="middle" fill="#53676d">30%</text>
+                </g>
+                <text x="178" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a1461f">原始样本</text>
+                <text x="418" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0e5f60">校准后样本</text>
+                <text x="658" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#53676d">总体真实值</text>
+                <text x="400" y="300" text-anchor="middle" font-size="12" fill="#53676d">柱形依次为 18-30 岁、31-49 岁、50-65 岁（数值为教学示意）</text>
+            </svg>
+            <figcaption><b>图 11-2</b>　在线调查中年轻人严重过量（52% vs 总体 25%）；按年龄性别校准后，加权样本的年龄分布回到 25%/45%/30%，与总体一致，但校准不保证“未测量变量”上的偏差也被修正。</figcaption>
+        </figure>
+
         <div class="tip">
             <strong>校准不是万能的</strong>：校准只能修正已测量的变量上的偏差，但不能修正"未测量"变量上的偏差。例如，你按年龄和性别做了校准，但如果你的样本在"政治态度"上有偏差（而这恰是你关心的变量），而政治态度并不完全由年龄和性别决定，那么校准也救不了你。这就是为什么抽样设计的<strong>源头控制</strong>永远比事后校准更重要。
         </div>
@@ -207,8 +295,16 @@
 结果：50-65岁组每个样本的最终权重约为
 年轻组的10倍——因为他们"替"大量没回答的同龄人发声。</code></pre>
 
-        <div class="highlight">
-            <strong>实用建议</strong>：在做任何加权分析时，养成一个习惯——检查加权前后的分布对比。如果某个组的权重调整因子超过5倍，就应该警示：该组的样本量可能太少，调整后的估计方差会很大。这时候"增加该组的样本量"才是治本之策，不能光靠权重去"救"。
+                <div class="highlight">
+            <strong>实用建议</strong>：在做任何加权分析时，养成一个习惯——检查加权前后的分布对比。如果某个组的权重调整因子超过5倍，就应该警示：该组的样本量可能太少，调整后的估计方差会很大。这时候“增加该组的样本量”才是治本之策，不能光靠权重去“救”。
+        </div>
+
+        <div class="widget" id="nr-demo">
+            <p><strong>交互实验：无回答调整权重</strong>——拖动应答率 r，看基础权重被放大多少；放大倍数就是“风险信号”。</p>
+            <label>基础权重 w<sub>base</sub> = <input type="number" id="wb" value="20" min="1"></label>
+            <label>应答率 r = <input type="range" id="rr" min="0.05" max="1" step="0.01" value="0.4"> <output id="rrval">0.40</output></label>
+            <button type="button" id="nr-run">计算调整权重</button>
+            <output id="nr-out" class="out readout">点击按钮计算。</output>
         </div>
 
         <h2>本章小结</h2>
@@ -222,8 +318,35 @@
             <a href="index.html">📖 返回目录</a>
             <a href="12.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Little, R. J. A., &amp; Rubin, D. B. (2019). <em>Statistical Analysis with Missing Data</em> (3rd ed.). Wiley. （MAR 假设与无回答）</li>
+                <li>Deville, J.-C., &amp; Särndal, C.-E. (1992). Calibration estimators in survey sampling. <em>JASA</em>. （校准与 GREG）</li>
+                <li>Kish, L. (1965). <em>Survey Sampling</em>. Wiley. （极值权重与方差权衡）</li>
+            </ul>
+            <p class="dek">注：本章应答率、权重倍数与占比数值均为教学示意，用于演示调整机制；所引民调事件细节已作简化。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var wb = document.getElementById('wb'), rr = document.getElementById('rr');
+        var rv = document.getElementById('rrval'), out = document.getElementById('nr-out');
+        function render() {
+            var W = Number(wb.value), R = Number(rr.value);
+            rv.textContent = R.toFixed(2);
+            var factor = 1 / R, adj = W * factor;
+            var flag = factor >= 5 ? ' ⚠ 放大倍数 ≥5，该单元样本可能太少，方差风险高。' : ' 放大倍数在可控范围内。';
+            out.textContent = '调整倍数 1/r = ' + factor.toFixed(2) + '；调整后权重 w_adj = ' + adj.toFixed(1) + '。' + flag;
+        }
+        wb.addEventListener('input', render);
+        rr.addEventListener('input', render);
+        document.getElementById('nr-run').addEventListener('click', render);
+    })();
+</script>
 </body>
 </html>
