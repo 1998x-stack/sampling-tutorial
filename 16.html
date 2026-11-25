@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第16章 非抽样误差</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第16章 非抽样误差</h2>
+        <header class="article-header">
+            <h1>第16章 非抽样误差</h1>
+            <p class="dek">抽样框、无回答、计量与数据处理：这些误差不会随样本量增大而消失，大型调查中往往才是误差的主角。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。第15章我们提到了总误差框架中除了抽样误差之外的另一个重要部分——<strong>非抽样误差</strong>（Non-sampling Error）。如果说抽样误差是一个"已知的敌人"（你能计算、能预测、能控制），那非抽样误差就是一个"潜伏的刺客"——它可能比你想象的更严重，而且经常在你最意想不到的地方给你致命一击。</p>
 
@@ -119,6 +141,35 @@
 
         <p>无回答是当代调查面临的最大挑战。它的核心机制是：<strong>参与调查的人和拒绝参与调查的人，在关键特征上很可能不同</strong>。如果差异与调查主题相关，就会产生偏差。</p>
 
+        <div class="math-equation" role="group" aria-label="无回答偏差的近似">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="无回答偏差公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="无回答导致的偏差近似等于无回答者占总体的比例乘以回答者均值与无回答者均值之差">
+                    <mrow><mtext>Bias</mtext><mo>≈</mo><mfrac><msub><mi>N</mi><mtext>nr</mtext></msub><mi>N</mi></mfrac><mrow><mo>(</mo><msub><mover accent="true"><mi>y</mi><mo>‾</mo></mover><mi>r</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>‾</mo></mover><mtext>nr</mtext></msub><mo>)</mo></mrow></mrow>
+                </math>
+            </div>
+        </div>
+
+        <p>这个式子说明：偏差取决于两个量的乘积——<strong>无回答的比例</strong>，以及<strong>回答者与无回答者之间的差异</strong>。单看应答率高低并不足以判断偏差大小，关键在于那部分没回答的人是否“不同”。</p>
+
+        <figure>
+            <svg viewBox="0 0 800 300" role="img" aria-labelledby="f16a-t f16a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f16a-t">回答者与无回答者的分布差异导致无回答偏差</title>
+                <desc id="f16a-d">两条正态曲线：无回答者分布靠左（均值低），回答者分布靠右（均值高）。两者不重叠部分即为分布差异。回答者均值高于总体真值，差额乘以无回答比例就是偏差。</desc>
+                <rect x="0" y="0" width="800" height="300" fill="#fffdf9"/>
+                <text x="400" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#203035">回答者与无回答者不是同一批人</text>
+                <line x1="80" y1="240" x2="740" y2="240" stroke="#53676d" stroke-width="2"/>
+                <path d="M140 240 C180 240 190 110 240 110 C290 110 300 240 340 240" fill="#d06d4d" opacity="0.25" stroke="#a1461f" stroke-width="2"/>
+                <path d="M340 240 C380 240 390 110 440 110 C490 110 500 240 540 240" fill="#147f80" opacity="0.25" stroke="#0e5f60" stroke-width="2"/>
+                <line x1="240" y1="110" x2="240" y2="240" stroke="#a1461f" stroke-width="2" stroke-dasharray="5 3"/>
+                <line x1="440" y1="110" x2="440" y2="240" stroke="#0e5f60" stroke-width="2" stroke-dasharray="5 3"/>
+                <text x="240" y="262" text-anchor="middle" font-size="12.5" fill="#a1461f">无回答者均值 ȳ<sub>nr</sub></text>
+                <text x="440" y="262" text-anchor="middle" font-size="12.5" fill="#0e5f60">回答者均值 ȳ<sub>r</sub></text>
+                <text x="340" y="82" text-anchor="middle" font-size="12.5" fill="#a1461f">← 差 ȳ<sub>r</sub> − ȳ<sub>nr</sub> →</text>
+                <text x="400" y="290" text-anchor="middle" font-size="12.5" fill="#203035">偏差 ≈（无回答比例）×（两者的均值差）：两者差得越多、无回答越多，偏差越大</text>
+            </svg>
+            <figcaption><b>图 16-1</b>　无回答偏差的两个来源：回答者与无回答者的均值差（两峰之间的距离）与无回答比例。只有当这个差不为零且无回答比例可观时，偏差才显著。（教学示意）</figcaption>
+        </figure>
+
         <h3>单位无回答（Unit Nonresponse）</h3>
         <p>整个个体（调查单位）完全没有参与。原因可能是联系不上、拒绝参与、语言障碍、身体条件不允许等。单位无回答率在逐十年升高——这是全球性的趋势。</p>
 
@@ -149,12 +200,47 @@ print(f"偏差:         {respondent_mean - true_mean:.0f}")
 
         <p>计量误差是回答者给出的答案与其真实值之间的差异。它可能源于以下任何一个环节：</p>
 
+        <div class="math-equation" role="group" aria-label="计量误差的加性模型">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="计量误差模型公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="观测值等于真实值加上计量误差 e，e 的期望不为零时就产生系统偏差">
+                    <mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mtext>true</mtext></msub><mo>+</mo><mi>e</mi><mo>,</mo><mspace width="0.6em"/><mi>E</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>≠</mo><mn>0</mn></mrow>
+                </math>
+            </div>
+        </div>
+
         <ul>
             <li><strong>问题措辞</strong>（Question Wording）：有引导性的问题会影响回答。"您是否同意政府采取的环保措施？"远比"您对政府环保措施有什么看法？"更容易得到肯定回答。微小的措辞差异可能带来5-10个百分点的差异。</li>
             <li><strong>调查员效应</strong>（Interviewer Effect）：面对访问员时，受访者会倾向于给出"社会期望"的回答——比如隐瞒吸烟、饮酒等行为，夸大阅读量、运动频率等积极行为。</li>
             <li><strong>记忆偏差</strong>（Recall Bias）：让人们准确回忆三个月前吃了多少次火锅，几乎是不可能的。回忆问题的时间窗口越长，误差越大。</li>
             <li><strong>社会期望偏差</strong>（Social Desirability Bias）：这是最难处理的一类。选民投票率调查中，实际投票率约60%，但调查回答"我投了票"的比例通常在80%以上——因为不投票是一种社会不期望行为。</li>
         </ul>
+
+        <figure>
+            <svg viewBox="0 0 800 280" role="img" aria-labelledby="f16b-t f16b-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f16b-t">社会期望偏差：投票率的实际值与调查自报值</title>
+                <desc id="f16b-d">条形对比。实际投票率约 60%，而选举后调查中自报“投了票”的比例通常在 80% 以上，高出约 20 个百分点，体现了社会期望偏差。</desc>
+                <rect x="0" y="0" width="800" height="280" fill="#fffdf9"/>
+                <text x="400" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#203035">社会期望偏差：人们倾向于报告“应该做”的行为</text>
+                <line x1="140" y1="230" x2="700" y2="230" stroke="#53676d" stroke-width="2"/>
+                <rect x="220" y="80" width="130" height="150" fill="#147f80" stroke="#0e5f60"/>
+                <text x="285" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#0e5f60">≈ 60%</text>
+                <text x="285" y="252" text-anchor="middle" font-size="12.5" fill="#203035">实际投票率</text>
+                <rect x="470" y="40" width="130" height="190" fill="#d06d4d" stroke="#a1461f"/>
+                <text x="535" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#a1461f">80%+</text>
+                <text x="535" y="252" text-anchor="middle" font-size="12.5" fill="#203035">调查自报投票率</text>
+                <text x="400" y="268" text-anchor="middle" font-size="12" fill="#53676d">（数值为公开资料中的典型量级，非单次调查的精确值）</text>
+            </svg>
+            <figcaption><b>图 16-2</b>　社会期望偏差：投票是“应该做”的行为，选举后调查中自报投票率（80%+）显著高于实际投票率（约 60%），高出的部分并非真实的投票行为。</figcaption>
+        </figure>
+
+        <div class="widget" id="nrb-demo">
+            <p><strong>交互实验：无回答偏差估算</strong>——偏差同时取决于无回答比例和“回答者与无回答者的差异”，拖动两者看它们如何叠加。</p>
+            <label>无回答比例 = <input type="range" id="nr" min="0" max="0.9" step="0.01" value="0.4"> <output id="nrval">0.40</output></label>
+            <label>回答者均值 ȳ<sub>r</sub> = <input type="number" id="yr" value="58000" min="0"></label>
+            <label>无回答者均值 ȳ<sub>nr</sub> = <input type="number" id="ynr" value="42000" min="0"></label>
+            <button type="button" id="nrb-run">估算偏差</button>
+            <output id="nrb-out" class="out readout">点击按钮估算。</output>
+        </div>
 
         <div class="tip">
             <strong>一个我自己踩过的坑</strong>：在做某次产品满意度调查时，问卷中使用了"您对我们的产品有多满意？"的5分制，结果98%的分数集中在4-5分。这个数据对产品改进几乎毫无价值。后来我们改用净推荐值（NPS）和开放式问题，才真正获得了可操作的反馈。原因是：直接的满意度问题容易引发"礼貌性好评"，而具体的行为导向问题能获得更真实的信息。
@@ -198,8 +284,37 @@ print(f"偏差:         {respondent_mean - true_mean:.0f}")
             <a href="index.html">📖 返回目录</a>
             <a href="17.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Groves, R. M., et al. (2009). <em>Survey Methodology</em> (2nd ed.). Wiley. （总误差与无回答偏差）</li>
+                <li>Pew Research Center (2012, 2019). （美国电话调查应答率长期趋势）</li>
+                <li>Squire, P. (1988). Why the 1936 Literary Digest poll failed. <em>Public Opinion Quarterly</em>. （抽样框误差经典案例）</li>
+            </ul>
+            <p class="dek">注：本章应答率、投票率与偏差数值引自公开资料或为教学示意，具体数值以原始报告为准；案例细节已作简化。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var nr = document.getElementById('nr'), yr = document.getElementById('yr'), ynr = document.getElementById('ynr');
+        var nv = document.getElementById('nrval'), out = document.getElementById('nrb-out');
+        function render() {
+            var P = Number(nr.value), Yr = Number(yr.value), Ynr = Number(ynr.value);
+            nv.textContent = P.toFixed(2);
+            var bias = P * (Yr - Ynr);
+            out.textContent = '无回答比例 ' + (P * 100).toFixed(0) + '%；回答者与无回答者均值差 = ' + (Yr - Ynr)
+                + '；估计偏差 ≈ ' + bias.toFixed(0)
+                + '。两个因子任一为零，偏差就为零。';
+        }
+        nr.addEventListener('input', render);
+        yr.addEventListener('input', render);
+        ynr.addEventListener('input', render);
+        document.getElementById('nrb-run').addEventListener('click', render);
+    })();
+</script>
 </body>
 </html>
