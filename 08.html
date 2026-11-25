@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第8章 多阶段抽样（上）</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第8章 多阶段抽样（上）</h2>
+        <header class="article-header">
+            <h1>第8章 多阶段抽样（上）</h1>
+            <p class="dek">先抽群，再从抽中的群内抽个体：多阶段设计用“层层再抽样”同时兼顾成本与精度，并让样本自带权重。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。上一章我们学习了整群抽样——把总体分成群、随机抽几个群、群内全部调查。但有一个问题你可能已经想到了：如果群内的个体数量很大，甚至比整群抽样的样本量需求还多得多，"全部调查"这个要求就会变得非常不切实际。</p>
 
@@ -66,6 +88,38 @@
         </ul>
 
         <p>如果两阶段还不够，还可以进行三阶段、四阶段乃至更多阶段的设计。例如：全国调查先抽省（PSU<sub>1</sub>），再抽县（PSU<sub>2</sub>），再抽乡镇（PSU<sub>3</sub>），最后抽居民户（SSU）。这种层层嵌套的结构在实际大型调查中非常普遍。</p>
+
+        <figure>
+            <svg viewBox="0 0 800 300" role="img" aria-labelledby="f8a-t f8a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f8a-t">两阶段抽样的层层再抽样结构</title>
+                <desc id="f8a-d">总体有 N 个初级抽样单元 PSU，第一阶段随机抽取 n 个；在被抽中的每个 PSU 内，从 M 个次级单元 SSU 中第二阶段再抽取 m 个，最终样本为 n×m 个个体。</desc>
+                <rect x="0" y="0" width="800" height="300" fill="#fffdf9"/>
+                <text x="120" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#147f80">总体：N 个 PSU</text>
+                <g fill="#e8f5f0" stroke="#147f80" stroke-width="2">
+                    <rect x="30" y="56" width="44" height="44"/><rect x="82" y="56" width="44" height="44"/><rect x="134" y="56" width="44" height="44"/><rect x="186" y="56" width="44" height="44"/>
+                    <rect x="30" y="108" width="44" height="44"/><rect x="82" y="108" width="44" height="44"/><rect x="134" y="108" width="44" height="44"/><rect x="186" y="108" width="44" height="44"/>
+                </g>
+                <rect x="30" y="56" width="44" height="44" fill="#147f80"/>
+                <rect x="134" y="108" width="44" height="44" fill="#147f80"/>
+                <text x="130" y="182" text-anchor="middle" font-size="12.5" fill="#53676d">第一阶段：抽中 n 个（涂色）</text>
+                <path d="M240 104 H320" stroke="#53676d" stroke-width="2" marker-end="url(#ar8)"/>
+                <defs><marker id="ar8" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#53676d"/></marker></defs>
+                <text x="280" y="94" text-anchor="middle" font-size="12" fill="#53676d">抽中后再抽</text>
+                <text x="480" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#d06d4d">抽中 PSU 内的 M 个 SSU</text>
+                <g fill="#fdf3ee" stroke="#d06d4d" stroke-width="2">
+                    <rect x="330" y="56" width="30" height="30"/><rect x="366" y="56" width="30" height="30"/><rect x="402" y="56" width="30" height="30"/><rect x="438" y="56" width="30" height="30"/><rect x="474" y="56" width="30" height="30"/>
+                    <rect x="330" y="94" width="30" height="30"/><rect x="366" y="94" width="30" height="30"/><rect x="402" y="94" width="30" height="30"/><rect x="438" y="94" width="30" height="30"/><rect x="474" y="94" width="30" height="30"/>
+                </g>
+                <rect x="330" y="56" width="30" height="30" fill="#d06d4d"/>
+                <rect x="438" y="94" width="30" height="30" fill="#d06d4d"/>
+                <text x="420" y="182" text-anchor="middle" font-size="12.5" fill="#53676d">第二阶段：每个抽中 PSU 内再抽 m 个（涂色）</text>
+                <text x="640" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#203035">最终样本</text>
+                <text x="640" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#203035">n × m 个个体</text>
+                <text x="400" y="236" text-anchor="middle" font-size="13" fill="#53676d">总体 → PSU → SSU → 个体：每一级都抽样，前一阶段抽中的单元是后一阶段的“框”</text>
+                <text x="400" y="266" text-anchor="middle" font-size="12.5" fill="#53676d">若第二阶段抽满（m = M），多阶段抽样就退化为整群抽样</text>
+            </svg>
+            <figcaption><b>图 8-1</b>　两阶段抽样的层层再抽样。第一阶段从 N 个 PSU 中抽 n 个，第二阶段只在抽中的 PSU 内抽 m 个 SSU；当 m = M（群内全查）时它退化为整群抽样。</figcaption>
+        </figure>
 
         <h2>与整群抽样的关系</h2>
 
@@ -132,6 +186,24 @@
 
         <p>总体均值的无偏估计量为：</p>
 
+        <div class="math-equation" role="group" aria-label="两阶段抽样的总体均值估计量">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="两阶段总体均值估计公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="总体均值估计量等于 n 分之一乘以各抽中 PSU 样本均值之和，而每个 PSU 样本均值是该 PSU 内 m 个 SSU 观测值的平均">
+                    <mrow><mover accent="true"><mi>y</mi><mo>‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mover accent="true"><mi>y</mi><mo>‾</mo></mover><mi>i</mi></msub><mo>,</mo><mspace width="0.5em"/><msub><mover accent="true"><mi>y</mi><mo>‾</mo></mover><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>m</mi><mi>i</mi></msub></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>m</mi><mi>i</mi></msub></munderover><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow>
+                </math>
+            </div>
+        </div>
+
+        <p>它的方差由两部分叠加：PSU 之间的变异，加上抽中 PSU 内部的 SSU 变异。</p>
+
+        <div class="math-equation" role="group" aria-label="两阶段抽样的方差分解">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="两阶段方差分解公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="估计量方差约等于 PSU 间方差项加上 PSU 内方差项：第一项为 N 减 n 比 N 乘以 s 平方 between 比 n，第二项为 N 减 n 比 N 乘以 n 分之一再乘以各 PSU 内方差的加权和">
+                    <mrow><mi>V</mi><mo>(</mo><mover accent="true"><mi>y</mi><mo>‾</mo></mover><mo>)</mo><mo>≈</mo><mfrac><mrow><mi>N</mi><mo>−</mo><mi>n</mi></mrow><mi>N</mi></mfrac><mo>⋅</mo><mfrac><msubsup><mi>s</mi><mtext>PSU间</mtext><mn>2</mn></msubsup><mi>n</mi></mfrac><mo>+</mo><mfrac><mrow><mi>N</mi><mo>−</mo><mi>n</mi></mrow><mi>N</mi></mfrac><mo>⋅</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mrow><msub><mi>M</mi><mi>i</mi></msub><mo>−</mo><msub><mi>m</mi><mi>i</mi></msub></mrow><msub><mi>M</mi><mi>i</mi></msub></mfrac><mo>⋅</mo><mfrac><msubsup><mi>s</mi><mrow><mi>i</mi><mo>,</mo><mtext>PSU内</mtext></mrow><mn>2</mn></msubsup><msub><mi>m</mi><mi>i</mi></msub></mfrac></mrow>
+                </math>
+            </div>
+        </div>
+
         <pre><code>两阶段抽样的均值估计（等概率情形）
 
 第一阶段：在N个PSU中抽取n个，每个PSU权重为 N/n
@@ -148,7 +220,43 @@ V(ȳ) = [(N-n)/N] × (s²_between / n)
 
         <p>这个公式看起来有点复杂，但我希望你能抓住它的<strong>结构本质</strong>：总方差 = PSU间方差 + PSU内SSU间方差。而PSU间的方差通常占主导地位——也就是说，多阶段抽样的精度主要取决于第一阶段抽了多少PSU，而第二阶段哪怕每个PSU只多抽几个SSU，对精度的提升也有限。</p>
 
-        <p>这个结论有一个非常重要的实践含义：在预算有限时，应该优先保证<strong>尽可能多的PSU数量</strong>，而不是在每个PSU内拼命增加样本量。这就是"广撒网、浅钓鱼"的策略。</p>
+        <p>这个结论有一个非常重要的实践含义：在预算有限时，应该优先保证<strong>尽可能多的PSU数量</strong>，而不是在每个PSU内拼命增加样本量。这就是“广撒网、浅钓鱼”的策略。</p>
+
+        <figure>
+            <svg viewBox="0 0 800 320" role="img" aria-labelledby="f8b-t f8b-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f8b-t">多抽 PSU 与多抽 SSU 对精度的不同影响</title>
+                <desc id="f8b-d">同样把总样本量从 100 翻到 200：方案 A 把 PSU 数从 10 增到 20（每群仍 10 人），方案 B 把每群样本从 10 增到 20（仍 10 群）。在两阶段设计下，方案 A 对精度的改善明显大于方案 B。</desc>
+                <rect x="0" y="0" width="800" height="320" fill="#fffdf9"/>
+                <text x="400" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#203035">同样加一倍样本量，精度怎么变？</text>
+                <line x1="90" y1="270" x2="750" y2="270" stroke="#53676d" stroke-width="2"/>
+                <line x1="90" y1="270" x2="90" y2="52" stroke="#53676d" stroke-width="2"/>
+                <text x="80" y="60" text-anchor="end" font-size="12" fill="#53676d">高</text>
+                <text x="80" y="266" text-anchor="end" font-size="12" fill="#53676d">低</text>
+                <text x="60" y="165" font-size="12.5" fill="#53676d" transform="rotate(-90 60 165)" text-anchor="middle">精度</text>
+                <rect x="170" y="210" width="90" height="60" fill="#cbd8d4" stroke="#53676d"/>
+                <text x="215" y="200" text-anchor="middle" font-size="12" fill="#53676d">基准</text>
+                <text x="215" y="288" text-anchor="middle" font-size="12" fill="#53676d">n=10, m=10</text>
+                <rect x="380" y="110" width="90" height="160" fill="#147f80" stroke="#0e5f60"/>
+                <text x="425" y="100" text-anchor="middle" font-size="12" fill="#147f80">大改善</text>
+                <text x="425" y="288" text-anchor="middle" font-size="12" fill="#53676d">n=20, m=10</text>
+                <text x="425" y="306" text-anchor="middle" font-size="12" fill="#203035">多抽 PSU</text>
+                <rect x="590" y="188" width="90" height="82" fill="#d06d4d" stroke="#a1461f"/>
+                <text x="635" y="178" text-anchor="middle" font-size="12" fill="#a1461f">小改善</text>
+                <text x="635" y="288" text-anchor="middle" font-size="12" fill="#53676d">n=10, m=20</text>
+                <text x="635" y="306" text-anchor="middle" font-size="12" fill="#203035">多抽 SSU</text>
+                <text x="400" y="218" text-anchor="middle" font-size="11" fill="#53676d" opacity="0.0">.</text>
+            </svg>
+            <figcaption><b>图 8-2</b>　同为把样本量翻倍，“多抽 PSU”（n: 10→20）对精度的提升远大于“在每个 PSU 内多抽 SSU”（m: 10→20），因为 PSU 间方差通常占主导。（教学示意）</figcaption>
+        </figure>
+
+        <div class="widget" id="tss-demo">
+            <p><strong>交互实验：两阶段设计的有效样本量</strong>——调整 PSU 数量 n、每群样本量 m 与群内相关 ρ，看看总样本 n×m 中有多少是“有效”的。</p>
+            <label>PSU 数 n = <input type="range" id="n" min="5" max="60" value="20"> <output id="nval">20</output></label>
+            <label>每群 m = <input type="range" id="m2" min="2" max="40" value="10"> <output id="m2val">10</output></label>
+            <label>群内相关 ρ = <input type="range" id="rho2" min="0" max="0.5" step="0.01" value="0.1"> <output id="rho2val">0.10</output></label>
+            <button type="button" id="tss-run">计算有效样本量</button>
+            <output id="tss-out" class="out readout">点击按钮计算。</output>
+        </div>
 
         <h2>自加权设计</h2>
 
@@ -242,8 +350,38 @@ V(ȳ) = [(N-n)/N] × (s²_between / n)
             <a href="index.html">📖 返回目录</a>
             <a href="09.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Cochran, W. G. (1977). <em>Sampling Techniques</em> (3rd ed.). Wiley. （多阶段抽样、最优子样本容量）</li>
+                <li>Kish, L. (1965). <em>Survey Sampling</em>. Wiley. （设计效应与自加权设计）</li>
+                <li>卫生部等（2004）. 2002 年中国居民营养与健康状况调查. （多阶段分层整群抽样案例）</li>
+            </ul>
+            <p class="dek">注：本章两阶段方差公式与自加权条件为教学示意（已作简化）；2002 年调查的各级抽样规模引自公开调查方案，具体数值以官方报告为准。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var n = document.getElementById('n'), m = document.getElementById('m2'), rho = document.getElementById('rho2');
+        var nv = document.getElementById('nval'), mv = document.getElementById('m2val'), rv = document.getElementById('rho2val'), out = document.getElementById('tss-out');
+        function render() {
+            var N = Number(n.value), M = Number(m.value), R = Number(rho.value);
+            nv.textContent = N; mv.textContent = M; rv.textContent = R.toFixed(2);
+            var total = N * M;
+            var deff = 1 + (M - 1) * R;
+            var eff = total / deff;
+            out.textContent = '总样本 ' + total + ' 人；Deff = ' + deff.toFixed(2)
+                + '；有效样本量 ≈ ' + Math.round(eff) + ' 人（相当于简单随机抽样的 ' + Math.round(eff) + ' 人）。';
+        }
+        n.addEventListener('input', render);
+        m.addEventListener('input', render);
+        rho.addEventListener('input', render);
+        document.getElementById('tss-run').addEventListener('click', render);
+    })();
+</script>
 </body>
 </html>
