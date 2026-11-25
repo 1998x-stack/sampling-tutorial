@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第15章 抽样误差控制</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第15章 抽样误差控制</h2>
+        <header class="article-header">
+            <h1>第15章 抽样误差控制</h1>
+            <p class="dek">精度不是“样本量越大越好”：抽样误差随 √n 递减，而总误差框架下非抽样误差往往才是主角。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。前几章我们一直在学习各种抽样设计和方差估计方法，那么一个很自然的问题是：当我们设计好一项调查、收集完数据、计算出估计值之后，如何判断这个估计值的精度有多高？又如何主动地控制和改进精度？</p>
 
@@ -61,6 +83,14 @@
         <h3>标准误（Standard Error）</h3>
         <p>标准误是抽样分布的标准差，它衡量的是样本估计量围绕总体参数波动的幅度。标准误越小，估计越精确。对于简单随机抽样下的均值估计：</p>
 
+        <div class="math-equation" role="group" aria-label="均值估计的标准误">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="标准误公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="简单随机抽样下均值估计的标准误等于总体标准差 σ 除以样本量 n 的平方根；实际中用样本标准差 s 估计">
+                    <mrow><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mo>,</mo><mspace width="0.6em"/><mover accent="true"><mrow><mi>S</mi><mi>E</mi></mrow><mo>^</mo></mover><mo>=</mo><mfrac><mi>s</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow>
+                </math>
+            </div>
+        </div>
+
         <pre><code>标准误 SE = σ / √n
 
 其中 σ 是总体标准差，n 是样本量。
@@ -75,6 +105,14 @@ SE_hat = s / √n
 
         <h3>相对误差（Relative Error）</h3>
         <p>相对误差将绝对误差与估计值本身进行比较，常用百分比表示：</p>
+
+        <div class="math-equation" role="group" aria-label="变异系数">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="变异系数公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="变异系数等于标准误除以估计值，它是一个无量纲的精度指标">
+                    <mrow><mi>C</mi><mi>V</mi><mo>=</mo><mfrac><mrow><mi>S</mi><mi>E</mi></mrow><mover accent="true"><mi>θ</mi><mo>^</mo></mover></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code>相对误差 = |估计值 - 真值| / |真值| × 100%
 
@@ -121,6 +159,38 @@ CV = SE / 估计值</code></pre>
 
         <p>更完整地说，总调查误差（Total Survey Error, TSE）框架将误差分解为以下维度：</p>
 
+        <figure>
+            <svg viewBox="0 0 800 320" role="img" aria-labelledby="f15a-t f15a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f15a-t">总调查误差的分解</title>
+                <desc id="f15a-d">总误差分为抽样误差与非抽样误差。抽样误差包括方差与抽样偏差，可通过设计与样本量控制；非抽样误差包括抽样框误差、无回答误差、计量误差与数据处理误差，往往更大且更难量化。</desc>
+                <rect x="0" y="0" width="800" height="320" fill="#fffdf9"/>
+                <rect x="330" y="26" width="140" height="46" rx="10" fill="#203035"/>
+                <text x="400" y="55" text-anchor="middle" font-size="15" font-weight="700" fill="#fffdf9">总调查误差</text>
+                <line x1="400" y1="72" x2="200" y2="120" stroke="#53676d" stroke-width="2"/>
+                <line x1="400" y1="72" x2="600" y2="120" stroke="#53676d" stroke-width="2"/>
+                <rect x="110" y="120" width="180" height="42" rx="9" fill="#147f80"/>
+                <text x="200" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="#fffdf9">抽样误差</text>
+                <rect x="510" y="120" width="180" height="42" rx="9" fill="#d06d4d"/>
+                <text x="600" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="#fffdf9">非抽样误差</text>
+                <g font-size="12.5" fill="#203035">
+                    <rect x="60" y="196" width="130" height="38" rx="8" fill="#e8f5f0" stroke="#147f80"/><text x="125" y="220" text-anchor="middle">方差（可计算）</text>
+                    <rect x="210" y="196" width="130" height="38" rx="8" fill="#e8f5f0" stroke="#147f80"/><text x="275" y="220" text-anchor="middle">抽样偏差</text>
+                    <rect x="410" y="196" width="115" height="38" rx="8" fill="#fdf3ee" stroke="#d06d4d"/><text x="467" y="220" text-anchor="middle">抽样框</text>
+                    <rect x="535" y="196" width="115" height="38" rx="8" fill="#fdf3ee" stroke="#d06d4d"/><text x="592" y="220" text-anchor="middle">无回答</text>
+                    <rect x="660" y="196" width="115" height="38" rx="8" fill="#fdf3ee" stroke="#d06d4d"/><text x="717" y="220" text-anchor="middle">计量/处理</text>
+                </g>
+                <line x1="200" y1="162" x2="125" y2="196" stroke="#147f80" stroke-width="1.6"/>
+                <line x1="200" y1="162" x2="275" y2="196" stroke="#147f80" stroke-width="1.6"/>
+                <line x1="600" y1="162" x2="467" y2="196" stroke="#d06d4d" stroke-width="1.6"/>
+                <line x1="600" y1="162" x2="592" y2="196" stroke="#d06d4d" stroke-width="1.6"/>
+                <line x1="600" y1="162" x2="717" y2="196" stroke="#d06d4d" stroke-width="1.6"/>
+                <text x="200" y="272" text-anchor="middle" font-size="12" fill="#53676d">随 n 增大而减小，可用设计控制</text>
+                <text x="600" y="272" text-anchor="middle" font-size="12" fill="#53676d">不随 n 自动减小，更难量化</text>
+                <text x="400" y="302" text-anchor="middle" font-size="12.5" fill="#203035">在大型调查中，非抽样误差往往远大于抽样误差</text>
+            </svg>
+            <figcaption><b>图 15-1</b>　总调查误差（TSE）分解：抽样误差可计算、可随样本量下降；非抽样误差（抽样框、无回答、计量与处理）通常不随样本量下降，在大型调查中往往占主导。</figcaption>
+        </figure>
+
         <h3>抽样误差（Sampling Error）</h3>
         <p>这是由"我们只调查了总体的一部分，而不是全部"这一事实所导致的误差。它的特点是：</p>
         <ul>
@@ -146,6 +216,35 @@ CV = SE / 估计值</code></pre>
         <p><strong>SE ∝ 1 / √n</strong></p>
 
         <p>这意味着什么？<strong>要使标准误减半，需要将样本量增加到原来的4倍。</strong> 这是一个边际收益递减的关系——当你从n=100增加到n=400时，精度提升一倍；但从n=400增加到n=1600时，虽然又增加了1200个样本，精度也只是再提升一倍。样本量超过一定阈值之后，继续增加的边际收益会迅速衰减。</p>
+
+        <figure>
+            <svg viewBox="0 0 800 320" role="img" aria-labelledby="f15b-t f15b-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f15b-t">标准误随样本量递减的曲线</title>
+                <desc id="f15b-d">横轴为样本量 n，纵轴为标准误 SE。曲线按 SE = 10/√n 下降：样本量从很小增加到中等时下降很快，之后趋于平缓，体现边际收益递减。</desc>
+                <rect x="0" y="0" width="800" height="320" fill="#fffdf9"/>
+                <text x="400" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#147f80">SE = 10 / √n：先陡后缓的边际收益递减</text>
+                <line x1="90" y1="280" x2="750" y2="280" stroke="#53676d" stroke-width="2"/>
+                <line x1="90" y1="280" x2="90" y2="46" stroke="#53676d" stroke-width="2"/>
+                <text x="750" y="302" text-anchor="end" font-size="13" fill="#53676d">样本量 n</text>
+                <text x="70" y="52" text-anchor="end" font-size="13" fill="#53676d">SE</text>
+                <polyline fill="none" stroke="#147f80" stroke-width="3" points="120,60 160,95 220,140 300,182 420,222 560,252 730,272"/>
+                <circle cx="160" cy="95" r="4" fill="#a1461f"/><circle cx="300" cy="182" r="4" fill="#a1461f"/><circle cx="560" cy="252" r="4" fill="#a1461f"/>
+                <text x="170" y="86" font-size="11.5" fill="#a1461f">n=100, SE=1.0</text>
+                <text x="310" y="173" font-size="11.5" fill="#a1461f">n=400, SE=0.5</text>
+                <text x="430" y="246" font-size="11.5" fill="#a1461f">n=1600↑, SE→0.25（收益越来越小）</text>
+                <line x1="160" y1="95" x2="160" y2="280" stroke="#cbd8d4" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="300" y1="182" x2="300" y2="280" stroke="#cbd8d4" stroke-width="1" stroke-dasharray="3 3"/>
+            </svg>
+            <figcaption><b>图 15-2</b>　标准误随样本量按 SE ∝ 1/√n 下降：SE 减半需要样本量变为 4 倍，曲线先陡后缓，后期再投入样本的边际精度收益迅速衰减。</figcaption>
+        </figure>
+
+        <div class="widget" id="se-demo">
+            <p><strong>交互实验：标准误计算器</strong>——固定 σ，拖动样本量 n，观察 SE 与 95% 置信区间宽度的变化。</p>
+            <label>总体标准差 σ = <input type="number" id="sig" value="10" min="1"></label>
+            <label>样本量 n = <input type="range" id="sn" min="25" max="5000" step="25" value="400"> <output id="snval">400</output></label>
+            <button type="button" id="se-run">计算标准误</button>
+            <output id="se-out" class="out readout">点击按钮计算。</output>
+        </div>
 
         <pre><code># 演示标准误与样本量的关系
 import math
@@ -218,8 +317,36 @@ for n in [100, 400, 900, 1600, 2500, 10000]:
             <a href="index.html">📖 返回目录</a>
             <a href="16.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Groves, R. M., &amp; Lyberg, L. (2010). Total survey error: Past, present, and future. <em>Public Opinion Quarterly</em>. （总调查误差框架）</li>
+                <li>Gelman, A., et al. (2016). （关于 SurveyMonkey 在线样本有效信息量的评论，详见其博客与后续分析）</li>
+                <li>Lohr, S. L. (2021). <em>Sampling: Design and Analysis</em> (3rd ed.). （标准误与设计效应）</li>
+            </ul>
+            <p class="dek">注：本章 2016 年民调案例的数字引自公开报道与后续分析，细节已作简化；样本量与标准误示例为教学示意。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var sig = document.getElementById('sig'), sn = document.getElementById('sn');
+        var sv = document.getElementById('snval'), out = document.getElementById('se-out');
+        function render() {
+            var S = Number(sig.value), N = Number(sn.value);
+            sv.textContent = N;
+            var se = S / Math.sqrt(N);
+            var ci = 2 * 1.96 * se;
+            out.textContent = 'SE = ' + se.toFixed(3) + '；95% 置信区间宽度 ≈ ' + ci.toFixed(3)
+                + '；变异系数 CV（假设估计值=100）= ' + (se / 100).toFixed(4) + '。';
+        }
+        sig.addEventListener('input', render);
+        sn.addEventListener('input', render);
+        document.getElementById('se-run').addEventListener('click', render);
+    })();
+</script>
 </body>
 </html>
