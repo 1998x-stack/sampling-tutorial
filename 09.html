@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第9章 多阶段抽样（下）</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第9章 多阶段抽样（下）</h2>
+        <header class="article-header">
+            <h1>第9章 多阶段抽样（下）</h1>
+            <p class="dek">当 PSU 规模悬殊时，等概率抽群会导致偏偶；PPS 用“规模大则入选概率大”把个体层面的入选概率拉平。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。上一章我们讲了多阶段抽样的基本框架——PSU和SSU的嵌套结构、自加权设计的原理。但不知道你有没有注意到一个细节：当PSU的规模差异很大的时候，等概率抽样就会引发问题。</p>
 
@@ -59,6 +81,14 @@
         <p>PPS（Probability Proportional to Size）抽样的核心思想非常简单：<strong>PSU越大，被抽中的概率越大</strong>。既然大PSU内的个体多，就应该给大PSU更大的入选概率，这样个体层面的总入选概率才能趋于平衡。</p>
 
         <p>具体来说，PPS抽样中第i个PSU被选中的概率为：</p>
+
+        <div class="math-equation" role="group" aria-label="PPS 抽样入选概率">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="PPS 入选概率公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="第 i 个 PSU 被选中的概率等于抽取个数 n 乘以它的规模 S i 再除以全部 PSU 规模之和">
+                    <mrow><msub><mi>π</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mi>n</mi><msub><mi>S</mi><mi>i</mi></msub></mrow><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>S</mi><mi>j</mi></msub></mrow></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code>PPS抽样的入选概率
 
@@ -75,6 +105,36 @@
   （如果n=20，则它被选中的概率是100%，必然入选）。</code></pre>
 
         <p>PPS抽样的实现方式有多种系统PPS是最常用的——将PSU按规模累计排列，然后用系统抽样的方法抽取。还有一种方法是逐个抽取（每次抽完后不放回），但操作更复杂。</p>
+
+        <figure>
+            <svg viewBox="0 0 800 300" role="img" aria-labelledby="f9a-t f9a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f9a-t">系统 PPS 抽样的累计规模轴</title>
+                <desc id="f9a-d">五个 PSU 按规模排列为宽窄不一的色块，大 PSU 占据更长的区间。总规模除以抽取个数 n 得到抽样间距 I；从一个随机起点出发，每隔 I 选一个点，落入哪个色块就抽中哪个 PSU。大 PSU 因区间长而更容易被抽中。</desc>
+                <rect x="0" y="0" width="800" height="300" fill="#fffdf9"/>
+                <text x="400" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#147f80">系统 PPS：按规模累计排列，等间距抽取</text>
+                <g stroke="#0e5f60" stroke-width="2" fill="#e8f5f0">
+                    <rect x="60" y="80" width="90" height="60"/>
+                    <rect x="150" y="80" width="300" height="60"/>
+                    <rect x="450" y="80" width="120" height="60"/>
+                    <rect x="570" y="80" width="150" height="60"/>
+                </g>
+                <rect x="150" y="80" width="300" height="60" fill="#147f80" opacity="0.18"/>
+                <text x="105" y="116" text-anchor="middle" font-size="12" fill="#203035">PSU1</text>
+                <text x="300" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#0e5f60">PSU2（规模最大）</text>
+                <text x="510" y="116" text-anchor="middle" font-size="12" fill="#203035">PSU3</text>
+                <text x="645" y="116" text-anchor="middle" font-size="12" fill="#203035">PSU4</text>
+                <text x="60" y="158" font-size="11.5" fill="#53676d">0</text>
+                <text x="720" y="158" text-anchor="end" font-size="11.5" fill="#53676d">累计规模 ΣS</text>
+                <line x1="60" y1="175" x2="720" y2="175" stroke="#53676d" stroke-width="2"/>
+                <g stroke="#d06d4d" stroke-width="3">
+                    <line x1="120" y1="168" x2="120" y2="182"/><line x1="270" y1="168" x2="270" y2="182"/><line x1="420" y1="168" x2="420" y2="182"/><line x1="570" y1="168" x2="570" y2="182"/><line x1="690" y1="168" x2="690" y2="182"/>
+                </g>
+                <text x="400" y="216" text-anchor="middle" font-size="13" fill="#53676d">抽样间距 I = ΣS / n；从随机起点每隔 I 取一点，落入哪块就抽中哪个 PSU</text>
+                <text x="400" y="246" text-anchor="middle" font-size="13" fill="#a1461f">PSU2 区间最长，5 个抽中点中有 2 个落在它内部 → 入选概率与规模成正比</text>
+                <text x="400" y="276" text-anchor="middle" font-size="12" fill="#53676d">（区间宽度为教学示意，未按真实人口比例缩放）</text>
+            </svg>
+            <figcaption><b>图 9-1</b>　系统 PPS 抽样：把各 PSU 按规模“展开”到一条累计轴上，用等间距点抽样，规模越大的 PSU 占据区间越长、越容易被抽中，从而实现入选概率 ∝ 规模。</figcaption>
+        </figure>
 
         <h2>为什么需要不等概率？</h2>
 
@@ -94,6 +154,43 @@
 
         <p>看！两个学校的学生被选中的总概率完全相等。这就是PPS配合固定SSU样本量实现<strong>自加权设计</strong>的精妙之处。</p>
 
+        <figure>
+            <svg viewBox="0 0 800 320" role="img" aria-labelledby="f9b-t f9b-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f9b-t">等概率抽 PSU 与 PPS 抽 PSU 的个体入选概率对比</title>
+                <desc id="f9b-d">左：等概率抽学校且每校等额抽 30 人时，小学校学生入选概率高达 60%，大学校仅约 1%，两者悬殊。右：改用 PPS 抽学校后，两校学生的总入选概率都等于约 0.006，实现自加权。</desc>
+                <rect x="0" y="0" width="800" height="320" fill="#fffdf9"/>
+                <text x="200" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#a1461f">等概率抽学校：个体概率悬殊</text>
+                <line x1="70" y1="250" x2="340" y2="250" stroke="#53676d" stroke-width="2"/>
+                <rect x="110" y="70" width="90" height="180" fill="#d06d4d" stroke="#a1461f"/>
+                <text x="155" y="60" text-anchor="middle" font-size="12" fill="#a1461f">60%</text>
+                <text x="155" y="270" text-anchor="middle" font-size="12" fill="#203035">小校(50人)</text>
+                <rect x="240" y="243" width="90" height="7" fill="#53676d"/>
+                <text x="285" y="235" text-anchor="middle" font-size="12" fill="#53676d">1%</text>
+                <text x="285" y="270" text-anchor="middle" font-size="12" fill="#203035">大校(3000人)</text>
+                <text x="200" y="300" text-anchor="middle" font-size="12" fill="#53676d">小校学生被过度代表</text>
+                <text x="600" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#147f80">PPS 抽学校：个体概率相等</text>
+                <line x1="470" y1="250" x2="740" y2="250" stroke="#53676d" stroke-width="2"/>
+                <rect x="510" y="150" width="90" height="100" fill="#147f80" stroke="#0e5f60"/>
+                <text x="555" y="140" text-anchor="middle" font-size="12" fill="#0e5f60">0.006</text>
+                <text x="555" y="270" text-anchor="middle" font-size="12" fill="#203035">小校</text>
+                <rect x="640" y="150" width="90" height="100" fill="#147f80" stroke="#0e5f60"/>
+                <text x="685" y="140" text-anchor="middle" font-size="12" fill="#0e5f60">0.006</text>
+                <text x="685" y="270" text-anchor="middle" font-size="12" fill="#203035">大校</text>
+                <text x="600" y="300" text-anchor="middle" font-size="12" fill="#53676d">大校入选概率越高 ≈ 规模之比，刚好抵消</text>
+            </svg>
+            <figcaption><b>图 9-2</b>　等概率抽 PSU + 等额抽 SSU 会让小 PSU 的个体被过度代表（左）；而 PPS 抽 PSU 时，大 PSU 入选概率高、小 PSU 入选概率低，恰好在个体层面相互抵消，两校学生的总入选概率都约为 0.006（右）。（教学示意）</figcaption>
+        </figure>
+
+        <div class="widget" id="pps-demo">
+            <p><strong>交互实验：PPS 自加权验算</strong>——给定两个学校的学生数，看看为什么“PPS 抽校 + 每校等额抽生”能让个体入选概率相等。</p>
+            <label>小校学生数 S₁ = <input type="number" id="s1" value="50" min="10" max="5000"></label>
+            <label>大校学生数 S₂ = <input type="number" id="s2" value="3000" min="10" max="5000"></label>
+            <label>抽取学校数 n = <input type="number" id="pn" value="20" min="1" max="100"></label>
+            <label>每校抽学生 m = <input type="number" id="pm" value="30" min="1" max="200"></label>
+            <button type="button" id="pps-run">验算入选概率</button>
+            <output id="pps-out" class="out readout">点击按钮验算。</output>
+        </div>
+
         <div class="tip">
             <strong>对偶关系</strong>：PPS抽样实现了"不等概率抽PSU + 等额抽SSU = 自加权"。反过来，也可以"等概率抽PSU + 按规模比例抽SSU"达到同样的效果。但在实践中，前者（PPS + 等额SSU）远更常见，因为操作起来更简单——在每个PSU内，你只需要记得"每个PSU都抽同样多的人"。
         </div>
@@ -101,6 +198,14 @@
         <h2>Hansen-Hurwitz估计</h2>
 
         <p>当使用PPS抽样（每次抽取有放回）时，总体均值的无偏估计由<strong>Hansen-Hurwitz估计量</strong>（Hansen-Hurwitz Estimator）给出。这是抽样理论中里程碑式的结果之一。</p>
+
+        <div class="math-equation" role="group" aria-label="Hansen-Hurwitz 估计量与方差">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="Hansen-Hurwitz 估计公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="总体均值估计为 n 分之一乘以各抽中 PSU 样本均值之和；其方差估计为 PSU 样本均值间的方差除以 n">
+                    <mrow><msub><mover accent="true"><mi>y</mi><mo>‾</mo></mover><mtext>HH</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mover accent="true"><mi>y</mi><mo>‾</mo></mover><mi>i</mi></msub><mo>,</mo><mspace width="0.6em"/><mover accent="true"><mi>V</mi><mo>^</mo></mover><mo>(</mo><msub><mover accent="true"><mi>y</mi><mo>‾</mo></mover><mtext>HH</mtext></msub><mo>)</mo><mo>=</mo><mfrac><msubsup><mi>s</mi><mtext>PSU</mtext><mn>2</mn></msubsup><mi>n</mi></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code>Hansen-Hurwitz估计量（PPS + 有放回抽取）
 
@@ -236,8 +341,39 @@
             <a href="index.html">📖 返回目录</a>
             <a href="10.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Hansen, M. H., &amp; Hurwitz, W. N. (1943). On the theory of sampling from finite populations. <em>Annals of Mathematical Statistics</em>. （PPS 与 Hansen-Hurwitz 估计量）</li>
+                <li>Horvitz, D. G., &amp; Thompson, D. J. (1952). A generalization of sampling without replacement from a finite universe. <em>JASA</em>. （不等概率无放回估计，下一章展开）</li>
+                <li>Cochran, W. G. (1977). <em>Sampling Techniques</em> (3rd ed.). Wiley. （PPS 与两阶段设计的方差）</li>
+            </ul>
+            <p class="dek">注：本章中学生数与入选概率的数值为教学示意，用于演示 PPS 的自加权机制；案例细节已作简化。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var s1 = document.getElementById('s1'), s2 = document.getElementById('s2');
+        var pn = document.getElementById('pn'), pm = document.getElementById('pm');
+        var out = document.getElementById('pps-out');
+        function fmt(x) { return (x * 100).toFixed(3) + '%'; }
+        function render() {
+            var S1 = Number(s1.value), S2 = Number(s2.value), N = Number(pn.value), M = Number(pm.value);
+            var total = S1 + S2;
+            var pi1 = N * S1 / total, pi2 = N * S2 / total;
+            var ind1 = pi1 * M / S1, ind2 = pi2 * M / S2;
+            var note = (pi1 > 1 || pi2 > 1) ? '（提醒：某个 PSU 的入选概率已 ≥1，说明它必然入选，应单独作为确定的层或继续扩大 n。）' : '';
+            out.textContent = 'PSU 入选概率：小校 ' + fmt(pi1) + '、大校 ' + fmt(pi2) + '；'
+                + '个体总入选概率：小校 ' + fmt(ind1) + '、大校 ' + fmt(ind2)
+                + ' —— 二者相等 = n×m/ΣS。' + note;
+        }
+        [s1, s2, pn, pm].forEach(function (el) { el.addEventListener('input', render); });
+        document.getElementById('pps-run').addEventListener('click', render);
+    })();
+</script>
 </body>
 </html>
