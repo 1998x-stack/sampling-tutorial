@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第10章 抽样权重（上）</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +59,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第10章 抽样权重（上）</h2>
+        <header class="article-header">
+            <h1>第10章 抽样权重（上）</h1>
+            <p class="dek">权重 w = 1/π 不是“重要性”，而是“这个样本代表总体中的多少人”；不等概率设计下，不加权就会偏。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。到目前为止，我们的课程中反复出现了一个短语——"自加权设计"，也就是每个样本的入选概率相同。但现实世界远比理想复杂。在绝大多数实际的抽样调查中，不同个体的入选概率是不相等的：分层抽样中某些层被过度抽样、多阶段PPS抽样中各阶段概率乘积不凑巧、或者某些群体因为难以接触而不得不提高抽样强度。</p>
 
@@ -57,6 +79,14 @@
         <h2>基础权重的定义</h2>
 
         <p>抽样权重的基本公式极其简单：</p>
+
+        <div class="math-equation" role="group" aria-label="基础权重定义">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="基础权重公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="第 i 个样本的基础权重等于其入选概率 π i 的倒数">
+                    <mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>π</mi><mi>i</mi></msub></mfrac><mo>,</mo><mspace width="0.6em"/><msub><mi>π</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code>抽样权重 = 1 / 入选概率
 
@@ -75,11 +105,43 @@ w_i = 1 / π_i
   w_i = 1/0.10 = 10
   含义：该层每个样本代表10个人。</code></pre>
 
-        <p>如果说得更直白一点：<strong>权重就是"放大系数"</strong>。你只调查了1个人，但他代表了总体中的20个人，所以你对他的回答要"乘以20"来求和——这就是加权估计的本质。</p>
+        <p>如果说得更直白一点：<strong>权重就是“放大系数”</strong>。你只调查了1个人，但他代表了总体中的20个人，所以你对他的回答要“乘以20”来求和——这就是加权估计的本质。</p>
+
+        <figure>
+            <svg viewBox="0 0 800 300" role="img" aria-labelledby="f10a-t f10a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f10a-t">权重等于入选概率的倒数：一个样本代表多少个总体单位</title>
+                <desc id="f10a-d">上面一排是总体中的许多小圆点；下面排三个被选中的样本圆点，箭头标注每个样本按 w=1/π 放大后各自代表总体中的若干个点。入选概率越小、被选中的样本越少，每个样本的权重越大。</desc>
+                <rect x="0" y="0" width="800" height="300" fill="#fffdf9"/>
+                <text x="400" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#203035">权重 = 1 / 入选概率 = “一个样本替多少人发声”</text>
+                <text x="70" y="74" font-size="12.5" fill="#53676d">总体</text>
+                <g fill="#cbd8d4">
+                    <circle cx="150" cy="70" r="6"/><circle cx="180" cy="70" r="6"/><circle cx="210" cy="70" r="6"/><circle cx="240" cy="70" r="6"/><circle cx="270" cy="70" r="6"/><circle cx="300" cy="70" r="6"/><circle cx="330" cy="70" r="6"/><circle cx="360" cy="70" r="6"/><circle cx="390" cy="70" r="6"/><circle cx="420" cy="70" r="6"/><circle cx="450" cy="70" r="6"/><circle cx="480" cy="70" r="6"/><circle cx="510" cy="70" r="6"/><circle cx="540" cy="70" r="6"/><circle cx="570" cy="70" r="6"/><circle cx="600" cy="70" r="6"/><circle cx="630" cy="70" r="6"/><circle cx="660" cy="70" r="6"/>
+                </g>
+                <line x1="150" y1="108" x2="150" y2="188" stroke="#147f80" stroke-width="2" stroke-dasharray="4 3"/>
+                <line x1="390" y1="108" x2="390" y2="188" stroke="#147f80" stroke-width="2" stroke-dasharray="4 3"/>
+                <line x1="630" y1="108" x2="630" y2="188" stroke="#147f80" stroke-width="2" stroke-dasharray="4 3"/>
+                <circle cx="150" cy="200" r="9" fill="#147f80"/>
+                <circle cx="390" cy="200" r="9" fill="#147f80"/>
+                <circle cx="630" cy="200" r="9" fill="#147f80"/>
+                <text x="150" y="240" text-anchor="middle" font-size="12.5" fill="#0e5f60">样本 1：w=20</text>
+                <text x="390" y="240" text-anchor="middle" font-size="12.5" fill="#0e5f60">样本 2：w=20</text>
+                <text x="630" y="240" text-anchor="middle" font-size="12.5" fill="#0e5f60">样本 3：w=20</text>
+                <text x="400" y="278" text-anchor="middle" font-size="13" fill="#53676d">SRS 的 N=1000、n=50 ⇒ π=0.05 ⇒ 每个样本代表总体中的 20 个人（等价于权重的直观含义）</text>
+            </svg>
+            <figcaption><b>图 10-1</b>　权重的直观含义：不是“这人不重要”，而是“他代表总体中的多少人”。SRS 下每个样本权重相同（图中 w=20），不等概率设计下权重则各不相同。</figcaption>
+        </figure>
 
         <h2>加权样本均值的含义</h2>
 
         <p>加权样本均值（Weighted Sample Mean）的计算公式如下：</p>
+
+        <div class="math-equation" role="group" aria-label="加权样本均值">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="加权均值公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="加权样本均值等于各观测值乘以其权重的总和，除以权重之和">
+                    <mrow><msub><mover accent="true"><mi>y</mi><mo>‾</mo></mover><mi>w</mi></msub><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>w</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub></mrow><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow>
+                </math>
+            </div>
+        </div>
 
         <pre><code>加权样本均值
 
@@ -165,6 +227,41 @@ w_i = 1 / π_i
 
         <p>在分层等额分配（每层抽相同人数）的情况下，<strong>不加权的结果差了3000元</strong>——对政策制定者来说，这个偏差足以导致完全不同的决策。而只用一个简单的加权修正，就得到了无偏的估计。</p>
 
+        <figure>
+            <svg viewBox="0 0 800 300" role="img" aria-labelledby="f10b-t f10b-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f10b-t">不加权与加权均值同总体真值的对比</title>
+                <desc id="f10b-d">总体真值为 7000 元。不加权的均值把农村和城市样本等权平均，得到 10000 元，高估约 43%；加权后按各层代表人数加权，得到 7000 元，与真值一致。</desc>
+                <rect x="0" y="0" width="800" height="300" fill="#fffdf9"/>
+                <text x="400" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#203035">分层等额分配下的均值：不加权 vs 加权（单位：元/月）</text>
+                <line x1="110" y1="250" x2="740" y2="250" stroke="#53676d" stroke-width="2"/>
+                <line x1="110" y1="250" x2="110" y2="56" stroke="#53676d" stroke-width="2"/>
+                <line x1="280" y1="56" x2="280" y2="250" stroke="#147f80" stroke-width="2" stroke-dasharray="6 4"/>
+                <text x="284" y="70" font-size="12.5" fill="#0e5f60">真值 7000</text>
+                <rect x="150" y="100" width="80" height="150" fill="#d06d4d" stroke="#a1461f"/>
+                <text x="190" y="92" text-anchor="middle" font-size="12.5" fill="#a1461f">10000</text>
+                <text x="190" y="270" text-anchor="middle" font-size="12" fill="#203035">不加权</text>
+                <rect x="420" y="145" width="80" height="105" fill="#147f80" stroke="#0e5f60"/>
+                <text x="460" y="137" text-anchor="middle" font-size="12.5" fill="#0e5f60">7000</text>
+                <text x="460" y="270" text-anchor="middle" font-size="12" fill="#203035">加权</text>
+                <text x="620" y="180" text-anchor="middle" font-size="13" fill="#a1461f">高估 +43%</text>
+                <text x="620" y="202" text-anchor="middle" font-size="12" fill="#53676d">因为城市被过度代表</text>
+                <text x="400" y="290" text-anchor="middle" font-size="11" fill="#53676d">（数值为教学示意：农村 N=80000、收入 5000；城市 N=20000、收入 15000，各层抽 100）</text>
+            </svg>
+            <figcaption><b>图 10-2</b>　同样的数据，不加权得 10000 元/月（高估 43%），加权得 7000 元/月，与总体真值一致。偏差完全来自“各层代表人数不同”而未加修正。</figcaption>
+        </figure>
+
+        <div class="widget" id="w-demo">
+            <p><strong>交互实验：加权均值计算器</strong>——修改两层的总体人数与样本人数，对比不加权均值与加权均值哪一个是总体真值的无偏估计。</p>
+            <label>层 A 总体 N<sub>A</sub> = <input type="number" id="na" value="80000" min="100"></label>
+            <label>层 A 均值 y<sub>A</sub> = <input type="number" id="ya" value="5000" min="0"></label>
+            <label>层 A 样本 n<sub>A</sub> = <input type="number" id="sna" value="100" min="1"></label>
+            <label>层 B 总体 N<sub>B</sub> = <input type="number" id="nb" value="20000" min="100"></label>
+            <label>层 B 均值 y<sub>B</sub> = <input type="number" id="yb" value="15000" min="0"></label>
+            <label>层 B 样本 n<sub>B</sub> = <input type="number" id="snb" value="100" min="1"></label>
+            <button type="button" id="w-run">计算</button>
+            <output id="w-out" class="out readout">点击按钮计算。</output>
+        </div>
+
         <div class="warning">
             <strong>刻骨铭心的教训</strong>：我曾经见过一个省级健康调查，分析报告直接用了未加权的数据，得出"全省居民慢性病患病率32.5%"的结论。但检查原始设计后才发现——调查对城市居民过度抽样了（因为城市容易入户），农村居民抽样不足。加权后重新计算的患病率其实只有24.8%，差了近8个百分点。报告如果发表出去，不仅会误导卫生资源配置，还会让该省在全国排名中处于一个完全不准确的位置。幸好及时发现了这个问题。
         </div>
@@ -212,8 +309,41 @@ w_i = 1 / π_i
             <a href="index.html">📖 返回目录</a>
             <a href="11.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Horvitz, D. G., &amp; Thompson, D. J. (1952). A generalization of sampling without replacement from a finite universe. <em>JASA</em>. （w = 1/π 加权估计的基石）</li>
+                <li>Kish, L. (1965). <em>Survey Sampling</em>. Wiley. （设计权重与代表性）</li>
+                <li>Lohr, S. L. (2021). <em>Sampling: Design and Analysis</em> (3rd ed.). （加权均值与方差）</li>
+            </ul>
+            <p class="dek">注：本章收入、患病率与权重数值均为教学示意，用于演示加权与不加权的差异；案例细节已作简化。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var ids = ['na', 'ya', 'sna', 'nb', 'yb', 'snb'];
+        var out = document.getElementById('w-out');
+        function val(id) { return Number(document.getElementById(id).value); }
+        function render() {
+            var NA = val('na'), yA = val('ya'), sA = val('sna');
+            var NB = val('nb'), yB = val('yb'), sB = val('snb');
+            var wA = NA / sA, wB = NB / sB;
+            var unweighted = (sA * yA + sB * yB) / (sA + sB);
+            var weighted = (wA * sA * yA + wB * sB * yB) / (wA * sA + wB * sB);
+            var trueval = (NA * yA + NB * yB) / (NA + NB);
+            out.textContent = '权 w_A=' + wA.toFixed(1) + '、w_B=' + wB.toFixed(1)
+                + '；不加权均值 = ' + unweighted.toFixed(1)
+                + '；加权均值 = ' + weighted.toFixed(1)
+                + '；总体真值 = ' + trueval.toFixed(1) + '。'
+                + ' 加权均值与真值一致（无偏），不加权均值则偏离。';
+        }
+        ids.forEach(function (id) { document.getElementById(id).addEventListener('input', render); });
+        document.getElementById('w-run').addEventListener('click', render);
+    })();
+</script>
 </body>
 </html>
