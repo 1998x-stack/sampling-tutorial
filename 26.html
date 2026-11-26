@@ -5,11 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第26章 大数据时代的抽样</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+        article{max-width:820px;margin:0 auto;}
+        .math-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +61,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第26章 大数据时代的抽样</h2>
+        <header class="article-header">
+            <h1>第26章 大数据时代的抽样</h1>
+            <p class="dek">“有大数据还需要抽样吗？”——从覆盖偏差、模型辅助抽样、非概率校正到 Google Flu Trends 的教训。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。这一章我们要讨论一个被问了无数次的问题：<strong>"现在都有大数据了，抽样还有用吗？"</strong></p>
 
@@ -109,6 +133,30 @@
         </table>
 
         <p>所以，正确的认识是：<strong>大数据和抽样不是替代关系，而是互补关系</strong>。大数据可以帮我们更好地做抽样，抽样可以帮我们更好地理解和校正大数据的偏差。</p>
+
+        <figure>
+            <svg viewBox="0 0 800 360" role="img" aria-labelledby="f26a-t f26a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f26a-t">大数据的覆盖偏差与概率样本的均匀覆盖</title>
+                <desc id="f26a-d">外框代表目标总体；红色椭圆代表大数据覆盖的子集，只包含总体的一部分，存在系统性覆盖偏差；青色小点代表一个样本很小的概率样本，但散布在整个总体，均匀覆盖。</desc>
+                <rect x="0" y="0" width="800" height="360" fill="#fffdf9"/>
+                <rect x="40" y="40" width="720" height="250" rx="14" fill="#fbfbf8" stroke="#203035" stroke-width="2"/>
+                <text x="60" y="66" font-size="13" fill="#203035">目标总体</text>
+                <ellipse cx="470" cy="168" rx="230" ry="95" fill="rgba(208,109,77,0.16)" stroke="#d06d4d" stroke-width="2"/>
+                <text x="470" y="100" text-anchor="middle" font-size="13" fill="#a24b32">大数据覆盖的子集（有偏）</text>
+                <g fill="#147f80">
+                    <circle cx="110" cy="100" r="5"/><circle cx="170" cy="160" r="5"/><circle cx="120" cy="240" r="5"/>
+                    <circle cx="250" cy="90" r="5"/><circle cx="300" cy="250" r="5"/><circle cx="360" cy="120" r="5"/>
+                    <circle cx="360" cy="225" r="5"/><circle cx="560" cy="95" r="5"/><circle cx="630" cy="130" r="5"/>
+                    <circle cx="690" cy="215" r="5"/><circle cx="520" cy="250" r="5"/><circle cx="240" cy="185" r="5"/>
+                    <circle cx="710" cy="90" r="5"/><circle cx="640" cy="260" r="5"/>
+                </g>
+                <circle cx="60" cy="322" r="5" fill="#147f80"/>
+                <text x="74" y="327" font-size="12" fill="#53676d">概率样本：样本小，但均匀覆盖总体</text>
+                <ellipse cx="470" cy="322" rx="12" ry="8" fill="rgba(208,109,77,0.16)" stroke="#d06d4d" stroke-width="1.5"/>
+                <text x="490" y="327" font-size="12" fill="#53676d">大数据：数据大，但只覆盖“自愿/被记录”的子集</text>
+            </svg>
+            <figcaption><b>图 26-1</b>　大数据与概率样本的覆盖差异（教学示意）。红区代表大数据实际覆盖到的子集——它可能巨大，但相对目标总体是有系统偏缺的；青点是概率样本——虽然很小，却按设计散布在整个总体。这解释了为何“数据量大”本身不能消除偏差。</figcaption>
+        </figure>
 
         <h2>利用大数据优化抽样设计</h2>
 
@@ -242,6 +290,13 @@ calibrated_w = calibration_weights(nonprob_sample, pop_totals,
             <strong>大 + 偏 ≠ 准</strong>。这是本课程自第一章《文学文摘》以来就在强调的真理，在大数据时代依然成立。
         </div>
 
+        <div class="widget" id="mse-demo">
+            <p><strong>交互实验：大不等于准</strong>——用 σ=1 的教学示意比较两种估计：概率样本 n=2000（无偏），大数据 n=1,000,000（但带系统偏差 b）。拖动滑块改变大数据的偏差 b，比较均方误差 MSE = 偏差² + 方差。</p>
+            <label for="bias-v">大数据的系统偏差 b（以 σ 为单位）：<output id="bias-vout">0.020</output></label>
+            <input type="range" id="bias-v" min="0" max="0.05" value="0.02" step="0.001" style="width:100%;max-width:420px;display:block;margin:0.5rem 0;">
+            <output id="bias-out" class="out readout">…</output>
+        </div>
+
         <h2>未来趋势：抽样与大数据的深度融合</h2>
 
         <p>那么，抽样技术的未来在哪里？我认为不是什么"被大数据替代"，而是<strong>深度融合</strong>：</p>
@@ -252,6 +307,19 @@ calibrated_w = calibration_weights(nonprob_sample, pop_totals,
             <li><strong>贝叶斯方法</strong>：将大数据信息作为先验分布，概率样本数据作为似然，通过贝叶斯更新得到后验推断。</li>
         </ul>
 
+        <div class="math-equation" role="group" aria-label="大数据与概率样本的混合估计">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="混合估计与校准约束公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="校准约束：非概率样本的加权变量之和等于已知的总体总量 X；混合估计：theta 混合等于概率样本估计除以其方差加上大数据估计除以其方差，再除以两者方差倒数之和">
+                    <mtable>
+                        <mtr><mtd><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mi>X</mi></mtd></mtr>
+                        <mtr><mtd><msub><mover><mi>θ</mi><mo>^</mo></mover><mtext>mix</mtext></msub><mo>=</mo><mfrac><mrow><mfrac><msub><mover><mi>θ</mi><mo>^</mo></mover><mi>p</mi></msub><msub><mi>V</mi><mi>p</mi></msub></mfrac><mo>+</mo><mfrac><msub><mover><mi>θ</mi><mo>^</mo></mover><mi>b</mi></msub><msub><mi>V</mi><mi>b</mi></msub></mfrac></mrow><mrow><mfrac><mn>1</mn><msub><mi>V</mi><mi>p</mi></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>V</mi><mi>b</mi></msub></mfrac></mrow></mfrac></mtd></mtr>
+                    </mtable>
+                </math>
+            </div>
+        </div>
+
+        <p>上面第一行是<strong>校准约束</strong>：调整非概率/大数据样本的权重 <math class="math-inline" aria-label="w_i 为权重"><msub><mi>w</mi><mi>i</mi></msub></math>，使其加权后的辅助变量总量与已知的总体总量 <math class="math-inline" aria-label="X 为已知总体总量"><mi>X</mi></math> 一致。第二行是<strong>混合估计</strong>的逆方差加权形式（教学示意）：概率样本估计 <math class="math-inline" aria-label="theta_p 为概率样本估计，V_p 为其方差"><msub><mover><mi>θ</mi><mo>^</mo></mover><mi>p</mi></msub></math> 与大数据估计 <math class="math-inline" aria-label="theta_b 为大数据估计，V_b 为其方差"><msub><mover><mi>θ</mi><mo>^</mo></mover><mi>b</mi></msub></math> 按各自方差的倒数加权——方差越小（越精确）的来源权重越大。这正是“抽样与大数据的深度融合”：小概率样本提供校准与偏差诊断，大数据提供覆盖面与趋势信息。</p>
+
         <p>大数据时代不是抽样的末日，而是抽样的<strong>新机遇</strong>。工具变了，规模变了，但核心原则没有变——样本的代表性比样本量更重要，偏差控制比数据大小更关键。下一章，我们将用一个完整的<strong>综合案例实战</strong>，把从第一章到这一章的所有知识串联起来，让你看到一套抽样调查如何从零到一落地实施。</p>
 
         <div class="footer-nav">
@@ -259,8 +327,33 @@ calibrated_w = calibration_weights(nonprob_sample, pop_totals,
             <a href="index.html">📖 返回目录</a>
             <a href="27.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>Ginsberg, J. et al. (2009). Detecting Influenza Epidemics Using Search Engine Query Data. <em>Nature</em>, 457, 1012–1014.</li>
+                <li>Lazer, D., Kennedy, R., King, G. &amp; Vespignani, A. (2014). The Parable of Google Flu: Traps in Big Data Analysis. <em>Science</em>, 343(6176), 1203–1205.</li>
+                <li>Rao, J. N. K. (2011). Impact of Frequentist and Bayesian Methods on Survey Sampling Practice: A Selective Appraisal. <em>Statistical Science</em>, 26(2), 240–256.</li>
+            </ul>
+            <p class="dek">注：本章 Google Flu Trends 的高估倍数与关闭年份属公开报道；Statistics Netherlands 的 ML 抽样精度提升幅度（20%–40%）为背景性引用，未在本页逐项核对原始报告；图 26-1 与交互实验中的数值（σ=1、n=2000、n=1,000,000、偏差 b）均为教学示意，不代表真实数据。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var varP = 1 / 2000, varB = 1 / 1000000;
+        var r = document.getElementById('bias-v'), vo = document.getElementById('bias-vout'), out = document.getElementById('bias-out');
+        function upd() {
+            var b = +r.value, mseP = varP, mseB = b * b + varB;
+            vo.textContent = b.toFixed(3);
+            out.textContent = '概率样本 RMSE = ' + Math.sqrt(mseP).toFixed(4) + '（MSE ' + mseP.toExponential(2) + '）'
+                + '　|　大数据 RMSE = ' + Math.sqrt(mseB).toFixed(4) + '（MSE ' + mseB.toExponential(2) + '）'
+                + '　→　' + (mseB < mseP ? '大数据更优' : '概率样本更优，尽管其样本量小 500 倍');
+        }
+        r.addEventListener('input', upd); upd();
+    })();
+</script>
 </body>
 </html>
