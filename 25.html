@@ -5,11 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     <title>第25章 调查方案设计</title>
     <link rel="stylesheet" href="theme.css">
+    <style>
+        :root{--paper:#fffdf9;--ink:#203035;--focus:#147f80;}
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:var(--ink);padding:16px;}
+        img,svg,video,table,pre{max-width:100%;}
+        svg{display:block;width:100%;height:auto;}
+        pre{overflow-x:auto;background:#1e1035;color:#e8e8f0;padding:15px;border-radius:12px;}
+        table{display:block;overflow-x:auto;}
+        figure{margin:24px 0;max-width:100%;}
+        figcaption{font-size:.9rem;color:#53676d;line-height:1.65;}
+        .skip-link{position:absolute;left:-999px;}
+        .skip-link:focus{left:0;background:#4c1d95;color:#fff;padding:10px 18px;border-radius:0 0 12px 0;}
+        :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+        h1,h2,h3{line-height:1.3;}
+        main{display:block;}
+        article{max-width:820px;margin:0 auto;}
+        .math-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;}
+    </style>
 </head>
 <body>
+<a class="skip-link" href="#content">跳转至正文</a>
 <div class="double-border">
 <div class="container">
-    <div class="sidebar">
+    <nav class="sidebar" aria-label="课程目录">
         <h3>📊 课程目录</h3>
         <ul class="chapter-list">
             <li><a href="01.html">第1章 抽样概述</a></li>
@@ -41,10 +61,14 @@
             <li><a href="27.html">第27章 综合案例实战</a></li>
             <li><a href="28.html">第28章 总结与前沿</a></li>
         </ul>
-    </div>
-    <div class="main-content">
+    </nav>
+    <main id="content" class="main-content">
+    <article>
 
-        <h2>第25章 调查方案设计</h2>
+        <header class="article-header">
+            <h1>第25章 调查方案设计</h1>
+            <p class="dek">把方法串成工程：从研究问题到报告的全流程、抽样方案文档要素、质量控制与必须披露的方法学信息。</p>
+        </header>
 
         <p>大家好，我是你们的讲师。前面 24 章我们一直在讲"方法"——各种抽样技术的原理、公式和代码实现。但从这一章开始，我们要切换到一个更宏观的视角：<strong>如何设计一个完整的调查方案</strong>。</p>
 
@@ -117,6 +141,25 @@
 
         <p>这个流程中，前三个阶段决定了调查的<strong>质量上限</strong>——后续所有工作都是在这个基础上进行的。如果抽样设计出了问题，再精细的加权和处理也无法完全补救。</p>
 
+        <figure>
+            <svg viewBox="0 0 800 480" role="img" aria-labelledby="f25a-t f25a-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,'PingFang SC',sans-serif">
+                <title id="f25a-t">抽样调查的八个阶段</title>
+                <desc id="f25a-d">从定义研究问题、抽样设计、问卷设计、数据收集、数据清理、加权调整、统计分析到报告撰写的顺序流程；前三个阶段决定调查的质量上限，后续阶段只能在其基础上补救。</desc>
+                <rect x="0" y="0" width="800" height="480" fill="#fffdf9"/>
+                <rect x="40" y="20" width="720" height="44" rx="10" fill="#f3f0ff" stroke="#7461ba" stroke-width="1.5"/><circle cx="70" cy="42" r="16" fill="#7461ba"/><text x="70" y="48" text-anchor="middle" font-size="14" fill="#fff">1</text><text x="110" y="48" font-size="14" fill="#203035">定义研究问题</text>
+                <rect x="40" y="76" width="720" height="44" rx="10" fill="#e8f5f0" stroke="#147f80" stroke-width="1.5"/><circle cx="70" cy="98" r="16" fill="#147f80"/><text x="70" y="104" text-anchor="middle" font-size="14" fill="#fff">2</text><text x="110" y="104" font-size="14" fill="#203035">抽样设计</text>
+                <rect x="40" y="132" width="720" height="44" rx="10" fill="#fdf3ee" stroke="#d06d4d" stroke-width="1.5"/><circle cx="70" cy="154" r="16" fill="#d06d4d"/><text x="70" y="160" text-anchor="middle" font-size="14" fill="#fff">3</text><text x="110" y="160" font-size="14" fill="#203035">问卷设计</text>
+                <rect x="40" y="188" width="720" height="44" rx="10" fill="#fef9c3" stroke="#916c22" stroke-width="1.5"/><circle cx="70" cy="210" r="16" fill="#916c22"/><text x="70" y="216" text-anchor="middle" font-size="14" fill="#fff">4</text><text x="110" y="216" font-size="14" fill="#203035">数据收集</text>
+                <rect x="40" y="244" width="720" height="44" rx="10" fill="#f3f0ff" stroke="#7461ba" stroke-width="1.5"/><circle cx="70" cy="266" r="16" fill="#7461ba"/><text x="70" y="272" text-anchor="middle" font-size="14" fill="#fff">5</text><text x="110" y="272" font-size="14" fill="#203035">数据清理</text>
+                <rect x="40" y="300" width="720" height="44" rx="10" fill="#e8f5f0" stroke="#147f80" stroke-width="1.5"/><circle cx="70" cy="322" r="16" fill="#147f80"/><text x="70" y="328" text-anchor="middle" font-size="14" fill="#fff">6</text><text x="110" y="328" font-size="14" fill="#203035">加权调整</text>
+                <rect x="40" y="356" width="720" height="44" rx="10" fill="#fdf3ee" stroke="#d06d4d" stroke-width="1.5"/><circle cx="70" cy="378" r="16" fill="#d06d4d"/><text x="70" y="384" text-anchor="middle" font-size="14" fill="#fff">7</text><text x="110" y="384" font-size="14" fill="#203035">统计分析</text>
+                <rect x="40" y="412" width="720" height="44" rx="10" fill="#fef9c3" stroke="#916c22" stroke-width="1.5"/><circle cx="70" cy="434" r="16" fill="#916c22"/><text x="70" y="440" text-anchor="middle" font-size="14" fill="#fff">8</text><text x="110" y="440" font-size="14" fill="#203035">报告撰写</text>
+                <text x="600" y="48" font-size="12" fill="#53676d">← 质量上限在此决定</text>
+                <text x="600" y="440" font-size="12" fill="#53676d">← 补救能力有限</text>
+            </svg>
+            <figcaption><b>图 25-1</b>　抽样调查的八个阶段（教学示意）。阶段 1–3（紫色区段）决定调查的<strong>质量上限</strong>：目标定义、抽样框与样本量一旦定下，后续再精细的加权与清理也无法完全补救；阶段 4–8 只能在该上限内尽可能兑现精度。</figcaption>
+        </figure>
+
         <h2>抽样方案文档的核心要素</h2>
 
         <p>一个完整的抽样方案文档应该包含以下内容：</p>
@@ -129,6 +172,20 @@
             <li><strong>预期精度</strong>（Expected Precision）：在给定样本量下的预期标准误或置信区间宽度。</li>
             <li><strong>质量控制</strong>（Quality Control）：现场操作规范、监督机制、数据审核流程。</li>
         </ul>
+
+        <div class="math-equation" role="group" aria-label="抽样方案的样本量与预期精度">
+            <div class="math-scroll" data-math-scroll tabindex="0" role="region" aria-label="样本量与预期精度公式，可横向滚动" style="overflow-x:auto">
+                <math display="block" aria-label="简单随机抽样所需应答样本量 n_0 等于 z 乘 sigma 除以 e 的平方；考虑设计效应 deff 与应答率 r 后需发放的样本量 n 等于 deff 乘 n_0 除以 r；最终置信区间半宽 e 等于 z 乘根号 deff 乘 sigma 除以根号下 n 乘 r">
+                    <mtable>
+                        <mtr><mtd><msub><mi>n</mi><mn>0</mn></msub><mo>=</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>z</mi><mi>σ</mi></mrow><mi>e</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mtd></mtr>
+                        <mtr><mtd><mi>n</mi><mo>=</mo><mfrac><mrow><mi>deff</mi><msub><mi>n</mi><mn>0</mn></msub></mrow><mi>r</mi></mfrac></mtd></mtr>
+                        <mtr><mtd><mi>e</mi><mo>=</mo><mfrac><mrow><mi>z</mi><msqrt><mi>deff</mi></msqrt><mi>σ</mi></mrow><msqrt><mrow><mi>n</mi><mi>r</mi></mrow></msqrt></mfrac></mtd></mtr>
+                    </mtable>
+                </math>
+            </div>
+        </div>
+
+        <p>其中 <math class="math-inline" aria-label="z 为标准正态分位数"><mi>z</mi></math> 是置信水平对应的标准正态分位数（95% 置信度时约 1.96），<math class="math-inline" aria-label="sigma 为总体标准差"><mi>σ</mi></math> 是目标变量的总体标准差，<math class="math-inline" aria-label="e 为目标半宽"><mi>e</mi></math> 是目标置信区间半宽，<math class="math-inline" aria-label="deff 为设计效应"><mi>deff</mi></math> 是预期设计效应，<math class="math-inline" aria-label="r 为预期应答率"><mi>r</mi></math> 是预期应答率。注意 n 是<strong>发放量</strong>而非有效应答量：应答率越低、设计效应越大，需要发放的样本就越多。</p>
 
         <div class="tip">
             <strong>文档规范建议</strong>：抽样方案文档需要像技术合同一样严谨。因为在实际调查中，执行团队和设计团队往往是不同的人。抽样方案如果写得模糊，执行阶段就会产生偏差。我在实践中要求每个抽样方案都要通过内部评审（peer review），重点关注抽样框的覆盖是否完整、样本量计算是否合理、以及 deff 的假设是否有依据。
@@ -270,6 +327,13 @@ def compute_response_rate(contact_log):
             <strong>行规铁律</strong>：不报告应答率的调查结果是不完整的。不报告设计效应的推断统计是有误导性的。不报告加权方法的分析是不可复现的。如果你要发表基于调查数据的论文，方法学部分的详细程度决定了审稿人是否会质疑你的结论。我见过太多被拒稿的论文，归根结底不是分析有问题，而是方法的报告不够透明。
         </div>
 
+        <div class="widget" id="plan-demo">
+            <p><strong>交互实验：应答率如何抬高发放量</strong>——目标：平均血压估计的 95% 置信区间半宽 e = 1.5 mmHg，总体标准差 σ = 15，预期设计效应 deff = 1.5（教学示意）。拖动滑块改变预期应答率 r，看需要发放多少份问卷。</p>
+            <label for="rr-v">预期应答率 r：<output id="rr-vout">0.80</output></label>
+            <input type="range" id="rr-v" min="0.30" max="0.90" value="0.80" step="0.01" style="width:100%;max-width:420px;display:block;margin:0.5rem 0;">
+            <output id="rr-out" class="out readout">…</output>
+        </div>
+
         <p>这一章我们从调查的全流程出发，讨论了方案设计、质量控制和报告规范。你会发现，前面 24 章学到的每一种抽样方法，最终都要融入到这套流程中去。下一章我们将讨论一个非常前沿的话题——<strong>大数据时代的抽样</strong>。当数据量不再是瓶颈，抽样技术是否还有用武之地？带着这个问题进入第 26 章。</p>
 
         <div class="footer-nav">
@@ -277,8 +341,33 @@ def compute_response_rate(contact_log):
             <a href="index.html">📖 返回目录</a>
             <a href="26.html">下一章 →</a>
         </div>
-    </div>
+
+        <section id="references" aria-labelledby="ref-h">
+            <h2 id="ref-h">参考资料</h2>
+            <ul>
+                <li>American Association for Public Opinion Research (AAPOR). (2016). <em>Standard Definitions: Final Dispositions of Case Codes and Outcome Rates for Surveys</em> (9th ed.).</li>
+                <li>United Nations Statistics Division. (2005). <em>Designing Household Survey Samples: Practical Guidelines</em>. United Nations.</li>
+                <li>Groves, R. M., Fowler, F. J., Couper, M. P., Lepkowski, J. M., Singer, E. &amp; Tourangeau, R. (2009). <em>Survey Methodology</em> (2nd ed.). Wiley.</li>
+            </ul>
+            <p class="dek">注：本章的八阶段流程、抽样方案文档要素、检查清单与报告标准属通用方法学整理；“某省级健康素养调查”案例及交互实验中的参数为教学示意，用于说明质量控制与应答率对发放量的影响，不代表具体项目数据。</p>
+        </section>
+    </article>
+    </main>
 </div>
 </div>
+<script>
+    (function () {
+        var z = 1.96, sigma = 15, e = 1.5, deff = 1.5;
+        var n0 = Math.pow(z * sigma / e, 2);
+        var r = document.getElementById('rr-v'), vo = document.getElementById('rr-vout'), out = document.getElementById('rr-out');
+        function upd() {
+            var rate = +r.value, n = deff * n0 / rate;
+            vo.textContent = rate.toFixed(2);
+            out.textContent = 'SRS 基准 n₀ ≈ ' + n0.toFixed(0) + '　→　需发放 n ≈ ' + n.toFixed(0)
+                + ' 份（预计有效应答 ≈ ' + (n * rate).toFixed(0) + ' 份）';
+        }
+        r.addEventListener('input', upd); upd();
+    })();
+</script>
 </body>
 </html>
