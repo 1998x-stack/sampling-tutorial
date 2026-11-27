@@ -257,14 +257,14 @@ cluster_sample = population_cluster[
     population_cluster['cluster_id'].isin(selected_clusters)
 ]
 
-# 整群抽样的权重
-# 每个个体被抽中的概率 = (10/50) * 1 = 0.2
-# 权重 = 1/0.2 = 5
-cluster_weight = 50 / 10
-cluster_mean = cluster_sample['income'].mean() * cluster_weight
-# 注意：整群抽样的均值估计需要先计算群均值，再取平均
+# 整群抽样的入选概率
+# 每个群被抽中的概率 = 10/50 = 0.2；群内个体全部入样，故个体权重 = 1/0.2 = 5
+# 但注意：计算总体均值时不能把个体样本均值乘上权重
+# 正确的做法是先算每个入样群的群均值，再对群均值取平均
+cluster_weight = 50 / 10  # = 5，仅在需要个体层加权统计量时使用
 cluster_means = cluster_sample.groupby('cluster_id')['income'].mean()
 final_estimate = cluster_means.mean()
+# 若各群规模不等，还需要按群规模对群均值做一次加权平均
 print(f"整群抽样估计的总体均值: {final_estimate:.2f}")</code></pre>
 
         <div class="highlight">
