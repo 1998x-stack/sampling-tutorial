@@ -185,11 +185,11 @@ print(f"SRS 所需样本量: {n_srs:.0f}")
 n_adjusted = n_srs * deff / response_rate
 print(f"调整后 (deff={deff}, RR={response_rate}): {n_adjusted:.0f}")
 
-# 同时满足各区县的估计需求
-total_required = n_per_district * N_districts / response_rate
+# 同时满足各区县的估计需求（每区县 500 份有效样本 × 12 个区县）
+total_required = n_per_district * N_districts
 print(f"满足区县估计需求: {total_required:.0f}")
 
-# 最终取较大值：6000 人左右
+# 最终取两者较大值：max(1024, 6000) → 6000 人
 final_n = 6000
 print(f"最终样本量: {final_n}")
 print(f"平均每街道样本量: {final_n / 60:.0f} 人")  # 60 个 PSU</code></pre>
