@@ -170,7 +170,8 @@ srs_sample &lt;- population[sample_indices, ]
 
 # 用 survey 包进行设计声明和估计
 library(survey)
-srs_design &lt;- svydesign(id = ~1, data = srs_sample)
+# 给出有限总体规模 fpc，survey 会据此自动把权重设为 N/n = 20
+srs_design &lt;- svydesign(id = ~1, data = srs_sample, fpc = rep(N, nrow(srs_sample)))
 
 # 加权估计——SRS 中权重 = N/n = 20
 svymean(~income, design = srs_design)
