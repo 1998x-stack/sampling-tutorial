@@ -249,9 +249,9 @@
     return int(round(n))
 
 print(f"d=±3%, p=0.5: n0 = {sample_size_srs(0.03)}")       # 约1067
-print(f"d=±5%, p=0.5: n0 = {sample_size_srs(0.05)}")       # 约385
+print(f"d=±5%, p=0.5: n0 = {sample_size_srs(0.05)}")       # 约384
 print(f"d=±3%, N=5000: n = {sample_size_srs(0.03, N=5000)}")  # 约880
-print(f"d=±3%, N=10000: n = {sample_size_srs(0.03, N=10000)}") # 约969</code></pre>
+print(f"d=±3%, N=10000: n = {sample_size_srs(0.03, N=10000)}") # 约964</code></pre>
 
         <div class="tip">
             <strong>样本量的"反直觉"事实</strong>：从上面的计算你可以看出，当N从5000变成10000时，所需样本量只增加了不到100。事实上，一旦N超过某个阈值（大约是20倍n₀），FPC的影响就微乎其微了。这意味着：给1000万人的全国做调查，和给100万人的全省做调查，所需要的样本量几乎一样多！关键在于<strong>绝对样本量</strong>（absolute sample size），而不是抽样比。很多刚入行的调研人员不理解这一点，总以为"全国调查需要几万个样本才够"——其实1000个精心抽取的样本已经能提供±3%的精度了。
